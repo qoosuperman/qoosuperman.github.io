@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v6.2.1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>如何撰寫前期規劃技術文件 | Anthony Chao</title><meta name="description" content="如何撰寫前期規劃技術文件"><link rel="canonical" href="https://qoosuperman.github.io/article/2023-10-24-Write_Technical_document/"><meta property="og:title" content="如何撰寫前期規劃技術文件 | Anthony Chao"><meta property="og:description" content="如何撰寫前期規劃技術文件"><meta property="og:url" content="https://qoosuperman.github.io/article/2023-10-24-Write_Technical_document/"><meta property="og:image" content="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&#38;fit=crop&#38;q=80&#38;w=2670&#38;ixlib=rb-4.0.3&#38;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><link rel="alternate" type="application/rss+xml" title="Anthony Chao" href="/rss.xml"><link rel="stylesheet" href="/_astro/BaseLayout.Cl5ith9C.css"></head> <body class="bg-white text-neutral-900 antialiased"> <header class="border-b border-neutral-200"> <div class="mx-auto max-w-3xl px-6 py-6 flex items-center justify-between"> <a href="/" class="font-semibold text-lg">Anthony Chao</a> <nav class="flex gap-6 text-sm text-neutral-600"> <a href="/" class="hover:text-neutral-900">Home</a> <a href="/about" class="hover:text-neutral-900">About</a> <a href="/tags" class="hover:text-neutral-900">Tags</a> <a href="/archive" class="hover:text-neutral-900">Archive</a> <a href="/rss.xml" class="hover:text-neutral-900">RSS</a> </nav> </div> </header> <main class="mx-auto max-w-7xl px-6 py-10">   <div class="lg:grid lg:grid-cols-[1fr_minmax(0,45rem)_1fr] lg:gap-8"> <div class="hidden lg:block"></div> <article class="mx-auto min-w-0 max-w-3xl lg:max-w-none"> <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&#38;fit=crop&#38;q=80&#38;w=2670&#38;ixlib=rb-4.0.3&#38;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" class="w-full h-64 object-cover rounded-lg mb-8" loading="eager"> <header class="mb-8"> <h1 class="text-3xl font-bold leading-tight">如何撰寫前期規劃技術文件</h1>  <div class="mt-3 text-sm text-neutral-500 flex flex-wrap gap-x-4 gap-y-1"> <time datetime="2023-10-24T22:26:24.000Z">2023-10-24</time>  <span class="flex flex-wrap gap-2"> <a href="/tags/Developer/" class="hover:text-neutral-900">#Developer</a> </span> </div> </header> <div class="prose prose-neutral max-w-none">  <h2 id="introduction">Introduction</h2>
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.5.1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>如何撰寫前期規劃技術文件 | Anthony Chao</title><meta name="description" content="如何撰寫前期規劃技術文件"><link rel="canonical" href="https://qoosuperman.github.io/article/2023-10-24-Write_Technical_document/"><meta property="og:title" content="如何撰寫前期規劃技術文件 | Anthony Chao"><meta property="og:description" content="如何撰寫前期規劃技術文件"><meta property="og:url" content="https://qoosuperman.github.io/article/2023-10-24-Write_Technical_document/"><meta property="og:image" content="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;q=80&amp;w=2670&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"><link rel="alternate" type="application/rss+xml" title="Anthony Chao" href="/rss.xml"><link rel="stylesheet" href="/_astro/BaseLayout.BQQtg-_1.css"></head><body class="bg-white text-neutral-900 antialiased"><header class="border-b border-neutral-200"><div class="mx-auto max-w-3xl px-6 py-6 flex items-center justify-between"><a href="/" class="font-semibold text-lg">Anthony Chao</a><nav class="flex gap-6 text-sm text-neutral-600"><a href="/" class="hover:text-neutral-900">Home</a><a href="/about" class="hover:text-neutral-900">About</a><a href="/tags" class="hover:text-neutral-900">Tags</a><a href="/archive" class="hover:text-neutral-900">Archive</a><a href="/rss.xml" class="hover:text-neutral-900">RSS</a></nav></div></header><main class="mx-auto max-w-7xl px-6 py-10"><div class="lg:grid lg:grid-cols-[1fr_minmax(0,45rem)_1fr] lg:gap-8"><div class="hidden lg:block"></div><article class="mx-auto min-w-0 max-w-3xl lg:max-w-none"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;q=80&amp;w=2670&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" class="w-full h-64 object-cover rounded-lg mb-8" loading="eager"><header class="mb-8"><h1 class="text-3xl font-bold leading-tight">如何撰寫前期規劃技術文件</h1><div class="mt-3 text-sm text-neutral-500 flex flex-wrap gap-x-4 gap-y-1"><time datetime="2023-10-24T22:26:24.000Z">2023-10-24</time><span class="flex flex-wrap gap-2"><a href="/tags/Developer/" class="hover:text-neutral-900">#Developer</a></span></div></header><div class="prose prose-neutral max-w-none"><h2 id="introduction">Introduction</h2>
 <p>已經在 Hahow 工作了一段時間，在這段期間中，除了持續精進程式設計之外，還逐漸學習了一項新技能：編寫前期規劃的技術文件。</p>
 <p>並不是每個開發團隊在開始開發之前都會進行這個步驟，但我認為這是一個相當不錯的流程。</p>
 <p>通過一份文件，開發團隊可以迅速對齊對功能實現的方向和預期要完成的任務，這樣可以避免走錯大方向，而在 Code Review 階段也能省下許多討論時間。</p>
@@ -10,14 +10,14 @@
 <li>Changelog(optional)</li>
 <li>Glossory(optional)</li>
 <li>Solutions</li>
-<li>Q&#x26;A or Discussions</li>
+<li>Q&amp;A or Discussions</li>
 <li>Missions</li>
 </ul>
 <p>以下就來介紹一下他們：</p>
 <h2 id="title">Title</h2>
 <p>標題是大家能否快速找到文件的關鍵，格式通常如下：</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[團隊名稱] &#x3C;這份文件的功能>技術文件</span></span></code></pre>
-<p>在 &#x3C;這份文件的功能> 這個部分，應該包含大家可能會用來搜索的關鍵字，比方說實體活動的功能，有時候會被簡稱為 O2O，那標題應該命名為 <code>企業活動（O2O）技術文件</code></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[團隊名稱] &lt;這份文件的功能&gt;技術文件</span></span></code></pre>
+<p>在 &lt;這份文件的功能&gt; 這個部分，應該包含大家可能會用來搜索的關鍵字，比方說實體活動的功能，有時候會被簡稱為 O2O，那標題應該命名為 <code>企業活動（O2O）技術文件</code></p>
 <h2 id="metadata">Metadata</h2>
 <p>這裡簡單列出文件的基本資訊，有點像打開電腦資料夾後，檢視檔案清單的那些選項。具體要列出哪些內容，可以根據團隊的需求進行調整，但通常至少應該包含作者的名字，以我們團隊來說通常會包括下面這些項目：</p>
 <ul>
@@ -31,46 +31,46 @@
 <p>這部分通常以表格形式呈現。有時，一個功能可能需要時隔相當長一段時間後再次開發，透過 Changelog，我們可以了解哪些部分是之前的人寫的，哪些是新添加的。</p>
 <p>但如果功能較小，或者有其他理由認為不需要這些資訊，則可以選擇省略這一部分。</p>
 <p>以下是一個範例：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Date</th><th>Description</th></tr></thead><tbody><tr><td>2023/1/19</td><td>起草</td></tr><tr><td>2023/2/23</td><td>新增搬遷 RDS 計畫</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023/1/19</td>
+<td>起草</td>
+</tr>
+<tr>
+<td>2023/2/23</td>
+<td>新增搬遷 RDS 計畫</td>
+</tr>
+</tbody>
+</table>
 <h2 id="glossory">Glossory</h2>
 <p>有時在規劃一個大家不太熟悉的功能時，需要有一個類似辭典的段落，以便讓團隊成員熟悉一些必要的專業術語，然後再繼續閱讀。</p>
 <p>除此之外，使用中文名詞溝通的時候，有時會遇到每個人對於這個中文名詞指涉的內容的想法都不一樣的情況，也可以透過這個段落拉齊大家的名詞共識。</p>
 <p>以下是一個範例：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Terms</th><th>Description</th></tr></thead><tbody><tr><td>Kubernetes</td><td>又簡稱 K8S，是用來管理 container 的叢集管理工具</td></tr><tr><td>Pod</td><td>是 K8S 中可部署的最小單元，一個 pod 裡面可以有多個 container</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Terms</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kubernetes</td>
+<td>又簡稱 K8S，是用來管理 container 的叢集管理工具</td>
+</tr>
+<tr>
+<td>Pod</td>
+<td>是 K8S 中可部署的最小單元，一個 pod 裡面可以有多個 container</td>
+</tr>
+</tbody>
+</table>
 <h2 id="solutions">Solutions</h2>
 <p>這是技術文件中最核心的部分，也就是這個功能在你的規劃中如何實現。</p>
 <p>但每個人的想法 / 風格不盡相同，每次開發的功能可能也都大相徑庭，所以沒有一個通用的模板可以參考。</p>
@@ -89,44 +89,41 @@
 <p>首先，我會仔細審閱規格和設計稿，同時記錄下所有我認為程式中需要調整的地方。對於後端來說，這通常意味著確定前端可能需要哪些 API</p>
 <p>在列出所有需要調整的項目之後，我會思考為了完成這些 API 或整個功能，還需要完成哪些其他任務。這可能包括資料庫架構改變，或者是否需要設定定期執行的程式。</p>
 <p>除了這些直接相關的任務之外，還有一些完全沒有畫面可以參考的任務，比如將應用程式容器化。對於這類任務，從終點回推對我來說是一個不錯的策略。舉例來說，如果最終目標是將應用程式部署在 EKS 上，那麼在這之前我就必須先有一個 EKS cluster。但在建立 cluster 之前，我需要先設定網路基礎架構。而要在 K8S 中部署容器，當然我需要先準備好 Dockerfile。通過這種方式，就可以把不足的部分慢慢補齊。</p>
-<h2 id="qa-or-discussions">Q&#x26;A or Discussions</h2>
+<h2 id="qa-or-discussions">Q&amp;A or Discussions</h2>
 <p>這個部分有點像 Solutions 裡面的 Why，但也可以單獨成為一個段落。</p>
 <p>在這裡，你可以列出自己想到的一些問題 / 疑慮，這裡也可以是提供團隊提問的空間。這樣做有助於刺激思考，讓文件更加完善，從而避免個人盲區。</p>
 <h2 id="missions">Missions</h2>
 <p>最後一部分是將所有需要實現的細節拆分成一個個具體的任務。任務越細越好，這樣在規劃排程時會更準確。此外，這樣做還能提高 Code Review 的品質。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>編號</th><th>任務</th><th>任務說明</th><th>估點</th><th>ticket link</th></tr></thead><tbody><tr><td>1</td><td>Routing 建立</td><td>…</td><td>1</td><td>…</td></tr><tr><td>1</td><td>基礎建設</td><td>…</td><td>2</td><td>…</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>任務</th>
+<th>任務說明</th>
+<th>估點</th>
+<th>ticket link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Routing 建立</td>
+<td>…</td>
+<td>1</td>
+<td>…</td>
+</tr>
+<tr>
+<td>1</td>
+<td>基礎建設</td>
+<td>…</td>
+<td>2</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
 <h2 id="conclusion">Conclusion</h2>
 <p>我自認為我目前還不是可以迅速且熟練地撰寫技術文件的人。我正在努力拿捏文件中需要描述到多少細節，又有哪些部分可以交給實作者自己去思考。</p>
 <p>若將每一個細節都思考透徹，很容易花費過多的時間在規劃階段，時間上甚至可能跟自己發個 PR 的時間差不多。</p>
 <p>另一方面，在撰寫規劃文件的過程中，我們不可能事先想到所有的細節和可能會遇到的問題。難免會有一些在規劃階段沒有預見到的任務，在實作過程中才會浮現出來。面對這樣的情況，我們能做的只有盡最大努力去想到所有可能的情況，並且嘗試把可能遺漏的部分補充完整。</p>
-<p>總結來說，我自己滿推薦開發團隊在實作前撰寫規劃技術文件。它可以幫助團隊快速的達成共識，並進行有效率的溝通，還可以留存當下的情境，作為未來當程式碼變得難以理解時的一個參考依據。從各個面向來看，都為開發過程帶來了很大的效益。</p>  </div> </article> <aside class="hidden lg:block"> <nav class="sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto" aria-label="Contents"> <h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-400">
-Contents
-</h2> <ul class="mt-4 space-y-2 text-sm"> <li class> <a href="#introduction" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">1. </span> Introduction </a> </li><li class> <a href="#title" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">2. </span> Title </a> </li><li class> <a href="#metadata" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">3. </span> Metadata </a> </li><li class> <a href="#changelog" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">4. </span> Changelog </a> </li><li class> <a href="#glossory" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">5. </span> Glossory </a> </li><li class> <a href="#solutions" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">6. </span> Solutions </a> </li><li class="pl-4"> <a href="#如何發想" class="block leading-snug text-neutral-600 hover:text-neutral-900">  如何發想 </a> </li><li class> <a href="#qa-or-discussions" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">7. </span> Q&amp;A or Discussions </a> </li><li class> <a href="#missions" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">8. </span> Missions </a> </li><li class> <a href="#conclusion" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">9. </span> Conclusion </a> </li> </ul> </nav> </aside> </div>  </main> <footer class="border-t border-neutral-200 mt-20"> <div class="mx-auto max-w-3xl px-6 py-8 text-sm text-neutral-500">
-© 2026 Anthony Chao
-</div> </footer> </body></html>
+<p>總結來說，我自己滿推薦開發團隊在實作前撰寫規劃技術文件。它可以幫助團隊快速的達成共識，並進行有效率的溝通，還可以留存當下的情境，作為未來當程式碼變得難以理解時的一個參考依據。從各個面向來看，都為開發過程帶來了很大的效益。</p>
+</div></article><aside class="hidden lg:block"><nav class="sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto" aria-label="Contents"><h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-400">Contents</h2><ul class="mt-4 space-y-2 text-sm"><li class><a href="#introduction" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">1. </span>Introduction</a></li><li class><a href="#title" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">2. </span>Title</a></li><li class><a href="#metadata" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">3. </span>Metadata</a></li><li class><a href="#changelog" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">4. </span>Changelog</a></li><li class><a href="#glossory" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">5. </span>Glossory</a></li><li class><a href="#solutions" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">6. </span>Solutions</a></li><li class="pl-4"><a href="#如何發想" class="block leading-snug text-neutral-600 hover:text-neutral-900">如何發想</a></li><li class><a href="#qa-or-discussions" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">7. </span>Q&amp;A or Discussions</a></li><li class><a href="#missions" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">8. </span>Missions</a></li><li class><a href="#conclusion" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">9. </span>Conclusion</a></li></ul></nav></aside></div></main><footer class="border-t border-neutral-200 mt-20"><div class="mx-auto max-w-3xl px-6 py-8 text-sm text-neutral-500">© 2026 Anthony Chao</div></footer></body></html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v6.2.1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>實作利用 Pundit 跟 Cancancan 做動態權限管理 | Anthony Chao</title><meta name="description" content="pundit cancancan for dynamic permission control"><link rel="canonical" href="https://qoosuperman.github.io/article/2021-10-6-Pundit_Cancancan/"><meta property="og:title" content="實作利用 Pundit 跟 Cancancan 做動態權限管理 | Anthony Chao"><meta property="og:description" content="pundit cancancan for dynamic permission control"><meta property="og:url" content="https://qoosuperman.github.io/article/2021-10-6-Pundit_Cancancan/"><meta property="og:image" content="https://images.unsplash.com/photo-1632213702844-1e0615781374?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&#38;ixlib=rb-1.2.1&#38;auto=format&#38;fit=crop&#38;w=2664&#38;q=80"><link rel="alternate" type="application/rss+xml" title="Anthony Chao" href="/rss.xml"><link rel="stylesheet" href="/_astro/BaseLayout.Cl5ith9C.css"></head> <body class="bg-white text-neutral-900 antialiased"> <header class="border-b border-neutral-200"> <div class="mx-auto max-w-3xl px-6 py-6 flex items-center justify-between"> <a href="/" class="font-semibold text-lg">Anthony Chao</a> <nav class="flex gap-6 text-sm text-neutral-600"> <a href="/" class="hover:text-neutral-900">Home</a> <a href="/about" class="hover:text-neutral-900">About</a> <a href="/tags" class="hover:text-neutral-900">Tags</a> <a href="/archive" class="hover:text-neutral-900">Archive</a> <a href="/rss.xml" class="hover:text-neutral-900">RSS</a> </nav> </div> </header> <main class="mx-auto max-w-7xl px-6 py-10">   <div class="lg:grid lg:grid-cols-[1fr_minmax(0,45rem)_1fr] lg:gap-8"> <div class="hidden lg:block"></div> <article class="mx-auto min-w-0 max-w-3xl lg:max-w-none"> <img src="https://images.unsplash.com/photo-1632213702844-1e0615781374?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&#38;ixlib=rb-1.2.1&#38;auto=format&#38;fit=crop&#38;w=2664&#38;q=80" alt="" class="w-full h-64 object-cover rounded-lg mb-8" loading="eager"> <header class="mb-8"> <h1 class="text-3xl font-bold leading-tight">實作利用 Pundit 跟 Cancancan 做動態權限管理</h1>  <div class="mt-3 text-sm text-neutral-500 flex flex-wrap gap-x-4 gap-y-1"> <time datetime="2021-10-06T22:26:24.000Z">2021-10-06</time>  <span class="flex flex-wrap gap-2"> <a href="/tags/Ruby/" class="hover:text-neutral-900">#Ruby</a><a href="/tags/Rails/" class="hover:text-neutral-900">#Rails</a> </span> </div> </header> <div class="prose prose-neutral max-w-none">  <h1 id="用-pundit--cancancan-做動態權限管理">用 Pundit / Cancancan 做動態權限管理</h1>
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.5.1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>實作利用 Pundit 跟 Cancancan 做動態權限管理 | Anthony Chao</title><meta name="description" content="pundit cancancan for dynamic permission control"><link rel="canonical" href="https://qoosuperman.github.io/article/2021-10-6-Pundit_Cancancan/"><meta property="og:title" content="實作利用 Pundit 跟 Cancancan 做動態權限管理 | Anthony Chao"><meta property="og:description" content="pundit cancancan for dynamic permission control"><meta property="og:url" content="https://qoosuperman.github.io/article/2021-10-6-Pundit_Cancancan/"><meta property="og:image" content="https://images.unsplash.com/photo-1632213702844-1e0615781374?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&amp;ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=2664&amp;q=80"><link rel="alternate" type="application/rss+xml" title="Anthony Chao" href="/rss.xml"><link rel="stylesheet" href="/_astro/BaseLayout.BQQtg-_1.css"></head><body class="bg-white text-neutral-900 antialiased"><header class="border-b border-neutral-200"><div class="mx-auto max-w-3xl px-6 py-6 flex items-center justify-between"><a href="/" class="font-semibold text-lg">Anthony Chao</a><nav class="flex gap-6 text-sm text-neutral-600"><a href="/" class="hover:text-neutral-900">Home</a><a href="/about" class="hover:text-neutral-900">About</a><a href="/tags" class="hover:text-neutral-900">Tags</a><a href="/archive" class="hover:text-neutral-900">Archive</a><a href="/rss.xml" class="hover:text-neutral-900">RSS</a></nav></div></header><main class="mx-auto max-w-7xl px-6 py-10"><div class="lg:grid lg:grid-cols-[1fr_minmax(0,45rem)_1fr] lg:gap-8"><div class="hidden lg:block"></div><article class="mx-auto min-w-0 max-w-3xl lg:max-w-none"><img src="https://images.unsplash.com/photo-1632213702844-1e0615781374?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&amp;ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=2664&amp;q=80" alt="" class="w-full h-64 object-cover rounded-lg mb-8" loading="eager"><header class="mb-8"><h1 class="text-3xl font-bold leading-tight">實作利用 Pundit 跟 Cancancan 做動態權限管理</h1><div class="mt-3 text-sm text-neutral-500 flex flex-wrap gap-x-4 gap-y-1"><time datetime="2021-10-06T22:26:24.000Z">2021-10-06</time><span class="flex flex-wrap gap-2"><a href="/tags/Ruby/" class="hover:text-neutral-900">#Ruby</a><a href="/tags/Rails/" class="hover:text-neutral-900">#Rails</a></span></div></header><div class="prose prose-neutral max-w-none"><h1 id="用-pundit--cancancan-做動態權限管理">用 Pundit / Cancancan 做動態權限管理</h1>
 <p>Rails 有兩個 gem 在處理權限管理，分別是 Pundit 跟 Cancancan，自己的公司是使用 Cancancan，朋友的公司是使用 pundit，都剛好是用 DB 的資料來做權限控管，想要自己試看看用起來手感如何</p>
 <p>如果想要看 code 的話可以參考我的 <a href="https://github.com/qoosuperman/permission_test">repo</a></p>
 <p>其中又把兩種不同的方式分成兩個 branch 來做</p>
@@ -24,7 +24,7 @@
 <p>在 create permission resource 時，default_priority 只有 disable / read / write 三種</p>
 <p>然後每增加一個 resource 就會 trigger 自動幫所有 user_group 都加上 default priority</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#6A737D"># app/models/permission_resource.rb</span></span>
-<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> PermissionResource</span><span style="color:#E1E4E8"> &#x3C; </span><span style="color:#B392F0">ApplicationRecord</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> PermissionResource</span><span style="color:#E1E4E8"> &lt; </span><span style="color:#B392F0">ApplicationRecord</span></span>
 <span class="line"><span style="color:#E1E4E8">  has_many </span><span style="color:#79B8FF">:group_permissions</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">dependent:</span><span style="color:#79B8FF"> :destroy</span></span>
 <span class="line"><span style="color:#E1E4E8">  enum </span><span style="color:#79B8FF">default_priority:</span><span style="color:#79B8FF"> GroupPermission</span><span style="color:#E1E4E8">::</span><span style="color:#79B8FF">PRIORITY_OPTIONS</span></span>
 <span class="line"></span>
@@ -39,10 +39,10 @@
 <span class="line"><span style="color:#F97583">    end</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span></code></pre>
-<p>GroupPermission 這邊加了一個 scope，要撈 enable 的 permission 會撈 priority > 0 的，也就是非 diable 的</p>
+<p>GroupPermission 這邊加了一個 scope，要撈 enable 的 permission 會撈 priority &gt; 0 的，也就是非 diable 的</p>
 <p>這裡有做一個 before create 的 hook，要搭配前面的機制，在 create 的時候 priority 自動加上 permission_reosurce 自己設定的 default priority</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#6A737D"># app/models/group_permission.rb</span></span>
-<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> GroupPermission</span><span style="color:#E1E4E8"> &#x3C; </span><span style="color:#B392F0">ApplicationRecord</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> GroupPermission</span><span style="color:#E1E4E8"> &lt; </span><span style="color:#B392F0">ApplicationRecord</span></span>
 <span class="line"><span style="color:#79B8FF">  PRIORITY_OPTIONS</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> {</span></span>
 <span class="line"><span style="color:#79B8FF">    disable:</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">,</span></span>
 <span class="line"><span style="color:#79B8FF">    readable:</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">,</span></span>
@@ -50,7 +50,7 @@
 <span class="line"><span style="color:#E1E4E8">  }</span></span>
 <span class="line"><span style="color:#E1E4E8">  belongs_to </span><span style="color:#79B8FF">:user_group</span></span>
 <span class="line"><span style="color:#E1E4E8">  belongs_to </span><span style="color:#79B8FF">:permission_resource</span></span>
-<span class="line"><span style="color:#E1E4E8">  scope </span><span style="color:#79B8FF">:enable</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">-></span><span style="color:#E1E4E8"> { </span><span style="color:#B392F0">where</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'group_permissions.priority > 0'</span><span style="color:#E1E4E8">) }</span></span>
+<span class="line"><span style="color:#E1E4E8">  scope </span><span style="color:#79B8FF">:enable</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">-&gt;</span><span style="color:#E1E4E8"> { </span><span style="color:#B392F0">where</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'group_permissions.priority &gt; 0'</span><span style="color:#E1E4E8">) }</span></span>
 <span class="line"><span style="color:#E1E4E8">  enum </span><span style="color:#79B8FF">priority:</span><span style="color:#79B8FF"> PRIORITY_OPTIONS</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">  before_create </span><span style="color:#79B8FF">:setup_priority</span></span>
@@ -66,7 +66,7 @@
 <p>但現在如果要動態產生，就會把所有 policy 做的事情集中到 <code>ApplicationPolicy</code> 來做</p>
 <p>其中的重點在 <code>permissions</code> 這個 method，他會撈這個 user 所有的 enabled_permissions，也就是他歸屬的 user_group 所有的非 diable 的 group_permission</p>
 <p>再透過 group_permission 撈出，permission_reosurce 的 name，看對這個 resource 有沒有 read 或者 write 權限，這邊的一個假設是只要不是 disable 都有 read 權限</p>
-<p>另外因為 pundit 不像 cancancan 有一些 mapping，這邊的 mapping 就是自己寫: ex <code>writable => [:create, :new, :update, :edit, :destroy]</code></p>
+<p>另外因為 pundit 不像 cancancan 有一些 mapping，這邊的 mapping 就是自己寫: ex <code>writable =&gt; [:create, :new, :update, :edit, :destroy]</code></p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#6A737D"># app/policies/application_policy.rb</span></span>
 <span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> ApplicationPolicy</span></span>
 <span class="line"><span style="color:#F97583">  attr_reader</span><span style="color:#79B8FF"> :user</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:record</span></span>
@@ -123,11 +123,11 @@
 <span class="line"><span style="color:#F97583">end</span></span></code></pre>
 <p>有點討厭的是如果要對 Book 這個 resource 管控，還是要把這個 policy 寫出來，不然可能要考慮 metaprogramming 的方式</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#6A737D"># app/policies/book_policy.rb</span></span>
-<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> BookPolicy</span><span style="color:#E1E4E8"> &#x3C; </span><span style="color:#B392F0">ApplicationPolicy</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> BookPolicy</span><span style="color:#E1E4E8"> &lt; </span><span style="color:#B392F0">ApplicationPolicy</span></span>
 <span class="line"><span style="color:#F97583">end</span></span></code></pre>
 <h4 id="controller">controller</h4>
 <p>在目前比較簡單的示範中，我們假設 controller 的命名也都符合 model 的命名，所以在每個 controller 的 action 都先進行權限確認</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> AuthedController</span><span style="color:#E1E4E8"> &#x3C; </span><span style="color:#B392F0">ApplicationController</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> AuthedController</span><span style="color:#E1E4E8"> &lt; </span><span style="color:#B392F0">ApplicationController</span></span>
 <span class="line"><span style="color:#E1E4E8">  before_action </span><span style="color:#79B8FF">:authenticate_user!</span></span>
 <span class="line"><span style="color:#E1E4E8">  before_action </span><span style="color:#79B8FF">:setup_authorize</span></span>
 <span class="line"></span>
@@ -139,7 +139,7 @@
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span><span style="color:#E1E4E8"> </span></span></code></pre>
 <p>如果權限不符合，預設 pundit 會 raise <code>Pundit::NotAuthorizedError</code> 這個 error，所以可以把他抓起來</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> ApplicationController</span><span style="color:#E1E4E8"> &#x3C; </span><span style="color:#B392F0">ActionController::Base</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> ApplicationController</span><span style="color:#E1E4E8"> &lt; </span><span style="color:#B392F0">ActionController::Base</span></span>
 <span class="line"><span style="color:#E1E4E8">  before_action </span><span style="color:#79B8FF">:authenticate_user!</span></span>
 <span class="line"><span style="color:#F97583">  include</span><span style="color:#79B8FF"> Pundit</span></span>
 <span class="line"><span style="color:#E1E4E8">  rescue_from </span><span style="color:#79B8FF">Pundit</span><span style="color:#E1E4E8">::</span><span style="color:#79B8FF">NotAuthorizedError</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">with:</span><span style="color:#79B8FF"> :user_not_authorized</span></span>
@@ -153,9 +153,9 @@
 <span class="line"><span style="color:#F97583">end</span></span></code></pre>
 <h4 id="view">view</h4>
 <p>決定按鈕要不要出現可以搭配 policy helper 使用</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>&#x3C;% if policy(@books).writable? %></span></span>
-<span class="line"><span>  &#x3C;button>&#x3C;%= link_to 'Add', new_book_path, class: 'btn btn-success'%>&#x3C;/button></span></span>
-<span class="line"><span>&#x3C;% end %></span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>&lt;% if policy(@books).writable? %&gt;</span></span>
+<span class="line"><span>  &lt;button&gt;&lt;%= link_to 'Add', new_book_path, class: 'btn btn-success'%&gt;&lt;/button&gt;</span></span>
+<span class="line"><span>&lt;% end %&gt;</span></span></code></pre>
 <h2 id="cancancan">Cancancan</h2>
 <p>Cancancan 的基本使用方式參考 <a href="https://github.com/CanCanCommunity/cancancan">官方repo</a></p>
 <h3 id="db-設計-1">DB 設計</h3>
@@ -193,7 +193,7 @@
 <span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
 <p><code>Permission</code> 則有一個 class_method <code>fetch_all_permissions</code>，利用上面的資料結構，要把所有的 permission 代表的權限表示出來，中間有一些處理 Bitmask 的操作不是很重要：</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#6A737D"># app/models/permission.rb</span></span>
-<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> Permission</span><span style="color:#E1E4E8"> &#x3C; </span><span style="color:#B392F0">ApplicationRecord</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> Permission</span><span style="color:#E1E4E8"> &lt; </span><span style="color:#B392F0">ApplicationRecord</span></span>
 <span class="line"><span style="color:#E1E4E8">  ...</span></span>
 <span class="line"><span style="color:#F97583">  def</span><span style="color:#B392F0"> self.fetch_all_permissions</span></span>
 <span class="line"><span style="color:#FFAB70">    all_resources</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> ApplicationResource</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">fetch_all_resources</span></span>
@@ -246,8 +246,8 @@
 <span class="line"><span style="color:#E1E4E8">...</span></span></code></pre>
 <p>最後的產物會是像這樣：</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#E1E4E8">[</span></span>
-<span class="line"><span style="color:#E1E4E8">  { </span><span style="color:#9ECBFF">'User'</span><span style="color:#E1E4E8"> => [</span><span style="color:#9ECBFF">'read'</span><span style="color:#E1E4E8">] },</span></span>
-<span class="line"><span style="color:#E1E4E8">  { </span><span style="color:#9ECBFF">'Tool'</span><span style="color:#E1E4E8"> => [</span><span style="color:#9ECBFF">'read'</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">'write'</span><span style="color:#E1E4E8">] }</span></span>
+<span class="line"><span style="color:#E1E4E8">  { </span><span style="color:#9ECBFF">'User'</span><span style="color:#E1E4E8"> =&gt; [</span><span style="color:#9ECBFF">'read'</span><span style="color:#E1E4E8">] },</span></span>
+<span class="line"><span style="color:#E1E4E8">  { </span><span style="color:#9ECBFF">'Tool'</span><span style="color:#E1E4E8"> =&gt; [</span><span style="color:#9ECBFF">'read'</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">'write'</span><span style="color:#E1E4E8">] }</span></span>
 <span class="line"><span style="color:#E1E4E8">]</span></span></code></pre>
 <h4 id="ability">ability</h4>
 <p>跟 pundit 不同於需要定義不同的 policy class 去定義權限，原本 cancancan 就是把權限集中在 Ability 這個 class 上面</p>
@@ -268,7 +268,7 @@
 <h4 id="controller-1">controller</h4>
 <p>cancancan 在 controller 有個很好用的 helper method <code>authorize_resource</code>，在做每個 action 之前就會幫你做權限的檢查</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#6A737D"># app/controllers/books_controller.rb</span></span>
-<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> BooksController</span><span style="color:#E1E4E8"> &#x3C; </span><span style="color:#B392F0">ApplicationController</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> BooksController</span><span style="color:#E1E4E8"> &lt; </span><span style="color:#B392F0">ApplicationController</span></span>
 <span class="line"><span style="color:#E1E4E8">  authorize_resource</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#F97583">  def</span><span style="color:#B392F0"> index</span></span>
@@ -278,9 +278,9 @@
 <h4 id="view-1">view</h4>
 <p>相對於 pundit 在 view 裡面呼叫 policy 確認權限， cancancan 則是用 <code>can?</code> 這個 helper method</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#6A737D"># app/views/books/index.html.erb</span></span>
-<span class="line"><span style="color:#F97583">&#x3C;%</span><span style="color:#F97583"> if</span><span style="color:#B392F0"> can?</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">:create</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">Book</span><span style="color:#E1E4E8">) </span><span style="color:#9ECBFF">%></span></span>
-<span class="line"><span style="color:#9ECBFF">  &#x3C;button></span><span style="color:#F97583">&#x3C;%=</span><span style="color:#E1E4E8"> link_to </span><span style="color:#9ECBFF">'Add'</span><span style="color:#E1E4E8">, new_book_path, </span><span style="color:#79B8FF">class:</span><span style="color:#9ECBFF"> 'btn btn-success'%>&#x3C;/button></span></span>
-<span class="line"><span style="color:#F97583">&#x3C;%</span><span style="color:#F97583"> end</span><span style="color:#9ECBFF"> %></span></span></code></pre>
+<span class="line"><span style="color:#F97583">&lt;%</span><span style="color:#F97583"> if</span><span style="color:#B392F0"> can?</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">:create</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">Book</span><span style="color:#E1E4E8">) </span><span style="color:#9ECBFF">%&gt;</span></span>
+<span class="line"><span style="color:#9ECBFF">  &lt;button&gt;</span><span style="color:#F97583">&lt;%=</span><span style="color:#E1E4E8"> link_to </span><span style="color:#9ECBFF">'Add'</span><span style="color:#E1E4E8">, new_book_path, </span><span style="color:#79B8FF">class:</span><span style="color:#9ECBFF"> 'btn btn-success'%&gt;&lt;/button&gt;</span></span>
+<span class="line"><span style="color:#F97583">&lt;%</span><span style="color:#F97583"> end</span><span style="color:#9ECBFF"> %&gt;</span></span></code></pre>
 <h2 id="conclusion">Conclusion</h2>
 <p>因為 DB 設計的部分兩邊是可以共用的，所以不對這方面多做評論</p>
 <p>在 gem 的使用限制方面，Pundit 需要對不同的 Resource 都做出相對應的 policy，但 Cancancan 不用，如果要做像這樣動態的定義，Cancancan 比較方便</p>
@@ -289,8 +289,5 @@
 <ul>
 <li>讀書會的朋友劭方的分享，感謝他</li>
 <li>公司專案的 code</li>
-</ul>  </div> </article> <aside class="hidden lg:block"> <nav class="sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto" aria-label="Contents"> <h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-400">
-Contents
-</h2> <ul class="mt-4 space-y-2 text-sm"> <li class> <a href="#用-pundit--cancancan-做動態權限管理" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">1. </span> 用 Pundit / Cancancan 做動態權限管理 </a> </li><li class="pl-4"> <a href="#outline" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Outline </a> </li><li class="pl-4"> <a href="#pundit" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Pundit </a> </li><li class="pl-4"> <a href="#cancancan" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Cancancan </a> </li><li class="pl-4"> <a href="#conclusion" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Conclusion </a> </li><li class="pl-4"> <a href="#references" class="block leading-snug text-neutral-600 hover:text-neutral-900">  References </a> </li> </ul> </nav> </aside> </div>  </main> <footer class="border-t border-neutral-200 mt-20"> <div class="mx-auto max-w-3xl px-6 py-8 text-sm text-neutral-500">
-© 2026 Anthony Chao
-</div> </footer> </body></html>
+</ul>
+</div></article><aside class="hidden lg:block"><nav class="sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto" aria-label="Contents"><h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-400">Contents</h2><ul class="mt-4 space-y-2 text-sm"><li class><a href="#用-pundit--cancancan-做動態權限管理" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">1. </span>用 Pundit / Cancancan 做動態權限管理</a></li><li class="pl-4"><a href="#outline" class="block leading-snug text-neutral-600 hover:text-neutral-900">Outline</a></li><li class="pl-4"><a href="#pundit" class="block leading-snug text-neutral-600 hover:text-neutral-900">Pundit</a></li><li class="pl-4"><a href="#cancancan" class="block leading-snug text-neutral-600 hover:text-neutral-900">Cancancan</a></li><li class="pl-4"><a href="#conclusion" class="block leading-snug text-neutral-600 hover:text-neutral-900">Conclusion</a></li><li class="pl-4"><a href="#references" class="block leading-snug text-neutral-600 hover:text-neutral-900">References</a></li></ul></nav></aside></div></main><footer class="border-t border-neutral-200 mt-20"><div class="mx-auto max-w-3xl px-6 py-8 text-sm text-neutral-500">© 2026 Anthony Chao</div></footer></body></html>

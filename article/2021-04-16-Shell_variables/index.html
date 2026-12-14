@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v6.2.1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Shell variables | Anthony Chao</title><meta name="description" content><link rel="canonical" href="https://qoosuperman.github.io/article/2021-04-16-Shell_variables/"><meta property="og:title" content="Shell variables | Anthony Chao"><meta property="og:description" content><meta property="og:url" content="https://qoosuperman.github.io/article/2021-04-16-Shell_variables/"><meta property="og:image" content="https://images.unsplash.com/photo-1616244013240-227ec9abfefb?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&#38;ixlib=rb-1.2.1&#38;auto=format&#38;fit=crop&#38;w=2000&#38;q=80"><link rel="alternate" type="application/rss+xml" title="Anthony Chao" href="/rss.xml"><link rel="stylesheet" href="/_astro/BaseLayout.Cl5ith9C.css"></head> <body class="bg-white text-neutral-900 antialiased"> <header class="border-b border-neutral-200"> <div class="mx-auto max-w-3xl px-6 py-6 flex items-center justify-between"> <a href="/" class="font-semibold text-lg">Anthony Chao</a> <nav class="flex gap-6 text-sm text-neutral-600"> <a href="/" class="hover:text-neutral-900">Home</a> <a href="/about" class="hover:text-neutral-900">About</a> <a href="/tags" class="hover:text-neutral-900">Tags</a> <a href="/archive" class="hover:text-neutral-900">Archive</a> <a href="/rss.xml" class="hover:text-neutral-900">RSS</a> </nav> </div> </header> <main class="mx-auto max-w-7xl px-6 py-10">   <div class="lg:grid lg:grid-cols-[1fr_minmax(0,45rem)_1fr] lg:gap-8"> <div class="hidden lg:block"></div> <article class="mx-auto min-w-0 max-w-3xl lg:max-w-none"> <img src="https://images.unsplash.com/photo-1616244013240-227ec9abfefb?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&#38;ixlib=rb-1.2.1&#38;auto=format&#38;fit=crop&#38;w=2000&#38;q=80" alt="" class="w-full h-64 object-cover rounded-lg mb-8" loading="eager"> <header class="mb-8"> <h1 class="text-3xl font-bold leading-tight">Shell variables</h1>  <div class="mt-3 text-sm text-neutral-500 flex flex-wrap gap-x-4 gap-y-1"> <time datetime="2021-04-16T22:26:24.000Z">2021-04-16</time>  <span class="flex flex-wrap gap-2"> <a href="/tags/Shell/" class="hover:text-neutral-900">#Shell</a> </span> </div> </header> <div class="prose prose-neutral max-w-none">  <p>之前做了很多跟 shell 有關的筆記，但那時候還沒有很好的筆記習慣(其實現在也沒有？)，導致筆記散落各地，希望之後可以慢慢整理起來，變數這篇就當作系列的第一篇吧！</p>
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.5.1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Shell variables | Anthony Chao</title><meta name="description" content><link rel="canonical" href="https://qoosuperman.github.io/article/2021-04-16-Shell_variables/"><meta property="og:title" content="Shell variables | Anthony Chao"><meta property="og:description" content><meta property="og:url" content="https://qoosuperman.github.io/article/2021-04-16-Shell_variables/"><meta property="og:image" content="https://images.unsplash.com/photo-1616244013240-227ec9abfefb?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&amp;ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=2000&amp;q=80"><link rel="alternate" type="application/rss+xml" title="Anthony Chao" href="/rss.xml"><link rel="stylesheet" href="/_astro/BaseLayout.BQQtg-_1.css"></head><body class="bg-white text-neutral-900 antialiased"><header class="border-b border-neutral-200"><div class="mx-auto max-w-3xl px-6 py-6 flex items-center justify-between"><a href="/" class="font-semibold text-lg">Anthony Chao</a><nav class="flex gap-6 text-sm text-neutral-600"><a href="/" class="hover:text-neutral-900">Home</a><a href="/about" class="hover:text-neutral-900">About</a><a href="/tags" class="hover:text-neutral-900">Tags</a><a href="/archive" class="hover:text-neutral-900">Archive</a><a href="/rss.xml" class="hover:text-neutral-900">RSS</a></nav></div></header><main class="mx-auto max-w-7xl px-6 py-10"><div class="lg:grid lg:grid-cols-[1fr_minmax(0,45rem)_1fr] lg:gap-8"><div class="hidden lg:block"></div><article class="mx-auto min-w-0 max-w-3xl lg:max-w-none"><img src="https://images.unsplash.com/photo-1616244013240-227ec9abfefb?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&amp;ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=2000&amp;q=80" alt="" class="w-full h-64 object-cover rounded-lg mb-8" loading="eager"><header class="mb-8"><h1 class="text-3xl font-bold leading-tight">Shell variables</h1><div class="mt-3 text-sm text-neutral-500 flex flex-wrap gap-x-4 gap-y-1"><time datetime="2021-04-16T22:26:24.000Z">2021-04-16</time><span class="flex flex-wrap gap-2"><a href="/tags/Shell/" class="hover:text-neutral-900">#Shell</a></span></div></header><div class="prose prose-neutral max-w-none"><p>之前做了很多跟 shell 有關的筆記，但那時候還沒有很好的筆記習慣(其實現在也沒有？)，導致筆記散落各地，希望之後可以慢慢整理起來，變數這篇就當作系列的第一篇吧！</p>
 <h1 id="變數">變數</h1>
 <p>變數主要分成 Environment variables 跟 shell variable</p>
 <p>環境變數就是整個系統通用，需要去 export</p>
@@ -32,34 +32,34 @@
 <span class="line"><span>-i  ：將後面名為 variable 的變數定義成為整數數字 (integer) 類型</span></span>
 <span class="line"><span>-x  ：用法與 export 一樣，就是將後面的 variable 變成環境變數；</span></span>
 <span class="line"><span>-r  ：將變數設定成為 readonly 類型，該變數不可被更改內容，也不能 unset</span></span></code></pre>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> sum</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">100+2</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo $sum</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> sum</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">100+2</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo $sum</span></span>
 <span class="line"><span style="color:#B392F0">100+2</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#F97583"> declare</span><span style="color:#79B8FF"> -i</span><span style="color:#E1E4E8"> sum</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo $sum</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#F97583"> declare</span><span style="color:#79B8FF"> -i</span><span style="color:#E1E4E8"> sum</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo $sum</span></span>
 <span class="line"><span style="color:#B392F0">102</span></span></code></pre>
 <h2 id="特殊變數">特殊變數</h2>
 <h4 id="ps1">PS1</h4>
 <p>命令提示字元存在 PS1 這個變數裡面，指的就是 terminal 裡面左邊那邊要顯示什麼，如果要改的話就像下面這樣</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> cd /home</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> PS1</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'[\u@\h \w \A #\#]\$ '</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> cd /home</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> PS1</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'[\u@\h \w \A #\#]\$ '</span></span></code></pre>
 <h4 id="錢字號-">錢字號 <code>$</code></h4>
 <p>其實 <code>$</code> 本身也是個變數，代表目前這個 Shell 的執行緒代號，所以使用 <code>echo $$</code> 就可以看到現在這個 bash 的 PID</p>
 <h4 id=""><code>?</code></h4>
 <p><code>?</code> 這個變數代表上一個指令的回傳值，如果沒有錯誤的話，回傳值就是 0</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"qoo"</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo </span><span style="color:#79B8FF">$?</span><span style="color:#6A737D"> # 0 (因為上一個指令沒有錯誤訊息，所以是回傳0)</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> 1name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"qoo"</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo </span><span style="color:#79B8FF">$?</span><span style="color:#6A737D"> #127 (上一個指令有錯誤訊息，所以就是回傳錯誤代碼)</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"qoo"</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo </span><span style="color:#79B8FF">$?</span><span style="color:#6A737D"> # 0 (因為上一個指令沒有錯誤訊息，所以是回傳0)</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> 1name</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"qoo"</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo </span><span style="color:#79B8FF">$?</span><span style="color:#6A737D"> #127 (上一個指令有錯誤訊息，所以就是回傳錯誤代碼)</span></span></code></pre>
 <p>更多範例：</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> id -un</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> id -un</span></span>
 <span class="line"><span style="color:#B392F0">vagrant</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${?} </span><span style="color:#6A737D"># 上一個 command 也就是 id -un 的結果</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${?} </span><span style="color:#6A737D"># 上一個 command 也就是 id -un 的結果</span></span>
 <span class="line"><span style="color:#B392F0">0</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> id -unx</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> id -unx</span></span>
 <span class="line"><span style="color:#B392F0">id:</span><span style="color:#9ECBFF"> 不適用的選項</span><span style="color:#79B8FF"> --</span><span style="color:#9ECBFF"> x</span></span>
 <span class="line"><span style="color:#B392F0">Try</span><span style="color:#9ECBFF"> 'id --help'</span><span style="color:#9ECBFF"> for</span><span style="color:#9ECBFF"> more</span><span style="color:#9ECBFF"> information.</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${?}</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${?}</span></span>
 <span class="line"><span style="color:#B392F0">1</span></span></code></pre>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D"># Display the user name</span></span>
 <span class="line"><span style="color:#E1E4E8">USER_NAME</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">$(</span><span style="color:#B392F0">id</span><span style="color:#79B8FF"> -un</span><span style="color:#E1E4E8">)</span></span>
@@ -77,7 +77,7 @@
 <span class="line"><span style="color:#6A737D"># Display how many parameters user put in</span></span>
 <span class="line"><span style="color:#E1E4E8">NUMBER_OF_PARAMETER</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"${</span><span style="color:#F97583">#</span><span style="color:#9ECBFF">}"</span></span>
 <span class="line"><span style="color:#79B8FF">echo</span><span style="color:#9ECBFF"> "You supplied ${</span><span style="color:#E1E4E8">NUMBER_OF_PARAMETER</span><span style="color:#9ECBFF">} arguments on the command line"</span></span></code></pre>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> ./luser-demo06.sh hello</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> ./luser-demo06.sh hello</span></span>
 <span class="line"><span style="color:#B392F0">You</span><span style="color:#9ECBFF"> supplied</span><span style="color:#79B8FF"> 1</span><span style="color:#9ECBFF"> arguments</span><span style="color:#9ECBFF"> on</span><span style="color:#9ECBFF"> the</span><span style="color:#9ECBFF"> command</span><span style="color:#9ECBFF"> line</span></span></code></pre>
 <h4 id="-所有引數每個都作為獨立的字串"><code>@</code> 所有引數(每個都作為獨立的字串)</h4>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">for</span><span style="color:#E1E4E8"> USER_NAME </span><span style="color:#F97583">in</span><span style="color:#9ECBFF"> "${</span><span style="color:#F97583">@</span><span style="color:#9ECBFF">}"</span></span>
@@ -109,7 +109,7 @@
 <span class="line"><span style="color:#79B8FF">exit</span><span style="color:#79B8FF"> 0</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A737D"># shell 裡面執行</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> ./test.sh qoo goo</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> ./test.sh qoo goo</span></span>
 <span class="line"><span style="color:#B392F0">./test.sh</span><span style="color:#6A737D"> # $0</span></span>
 <span class="line"><span style="color:#B392F0">qoo</span><span style="color:#6A737D">       # $1</span></span>
 <span class="line"><span style="color:#B392F0">2</span><span style="color:#6A737D">         # $2 (並沒有把 $0 算進去)</span></span>
@@ -125,7 +125,7 @@
 <span class="line"><span style="color:#79B8FF">echo</span><span style="color:#9ECBFF"> "</span><span style="color:#79B8FF">${0}</span><span style="color:#9ECBFF">"</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A737D"># 下指令</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> ./luser-demo06.sh</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> ./luser-demo06.sh</span></span>
 <span class="line"><span style="color:#B392F0">./luser-demo06.sh</span></span></code></pre>
 <hr>
 <h2 id="特殊操作子">特殊操作子</h2>
@@ -134,50 +134,50 @@
 <h3 id="預設值">預設值</h3>
 <h4 id="--跟--"><code>:-</code> 跟 <code>-</code></h4>
 <p>語法差在有沒有冒號：</p>
-<p><code>&#x3C;變數>=${&#x3C;要測試的變數>-&#x3C;預設值>}</code>，反正就是預設值放在 <code>-</code> 後面</p>
-<p><code>&#x3C;變數>=${&#x3C;要測試的變數>:-&#x3C;預設值>}</code>，反正就是預設值放在 <code>:-</code> 後面</p>
+<p><code>&lt;變數&gt;=${&lt;要測試的變數&gt;-&lt;預設值&gt;}</code>，反正就是預設值放在 <code>-</code> 後面</p>
+<p><code>&lt;變數&gt;=${&lt;要測試的變數&gt;:-&lt;預設值&gt;}</code>，反正就是預設值放在 <code>:-</code> 後面</p>
 <p>範例：</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> VARIABLE</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">${TEST</span><span style="color:#F97583">:-</span><span style="color:#E1E4E8">app}</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> VARIABLE</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">${TEST</span><span style="color:#F97583">:-</span><span style="color:#E1E4E8">app}</span></span>
 <span class="line"><span style="color:#6A737D"># 或者</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> VARIABLE</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">${TEST-app} </span><span style="color:#6A737D"># 差在有沒有冒號</span></span></code></pre>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> VARIABLE</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">${TEST-app} </span><span style="color:#6A737D"># 差在有沒有冒號</span></span></code></pre>
 <p>兩者的行為表現上有差別，在上面的例子裡面，如果 TEST 這個變數有設定，但是值是 NULL 的話 <code>:-</code> 這種還是會取代掉，但 <code>-</code> 這種就不會有作用</p>
 <p>例子：</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>> TEST=</span></span>
-<span class="line"><span>> echo ${TEST-app}</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>&gt; TEST=</span></span>
+<span class="line"><span>&gt; echo ${TEST-app}</span></span>
 <span class="line"><span></span></span>
-<span class="line"><span>> echo $(TEST:-app)</span></span>
+<span class="line"><span>&gt; echo $(TEST:-app)</span></span>
 <span class="line"><span>app</span></span></code></pre>
 <h4 id="-3"><code>:=</code></h4>
 <p>意思跟上面的很像，但如果用等於的話，連TEST 的值都會被替換掉</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> VARIABLE</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">${TEST</span><span style="color:#F97583">:-</span><span style="color:#E1E4E8">app}</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo $VARIABLE</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> VARIABLE</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">${TEST</span><span style="color:#F97583">:-</span><span style="color:#E1E4E8">app}</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo $VARIABLE</span></span>
 <span class="line"><span style="color:#B392F0">app</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo TEST</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo TEST</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> unset VARIABLE</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> VARIABLE</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">${TEST</span><span style="color:#F97583">:=</span><span style="color:#E1E4E8">app}</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo $VARIABLE</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> unset VARIABLE</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> VARIABLE</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">${TEST</span><span style="color:#F97583">:=</span><span style="color:#E1E4E8">app}</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo $VARIABLE</span></span>
 <span class="line"><span style="color:#B392F0">app</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo $TEST</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo $TEST</span></span>
 <span class="line"><span style="color:#B392F0">app</span></span></code></pre>
 <h4 id="-跟-"><code>:?</code> 跟 <code>?</code></h4>
 <p>使用方式：</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>USERNAME=${1:?"Specify a username"}</span></span></code></pre>
 <p>兩者的差別：</p>
-<p><code>${parameter:?word}</code> 如果 parameter 沒有設定或是值是 nil, ”(空字串)的時候會跳出錯誤(把後面的訊息 print 到 STDERROR), 如果不是 interactive shell 的話會會 exit 這個 process</p>
+<p><code>${parameter:?word}</code> 如果 parameter 沒有設定或是值是 nil, ‘’(空字串)的時候會跳出錯誤(把後面的訊息 print 到 STDERROR), 如果不是 interactive shell 的話會會 exit 這個 process</p>
 <p><code>${parameter?word}</code> 如果 parameter 沒有設定會跳出錯誤</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> unset xyzzy ; </span><span style="color:#F97583">export</span><span style="color:#E1E4E8"> plugh</span><span style="color:#F97583">=</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> unset xyzzy ; </span><span style="color:#F97583">export</span><span style="color:#E1E4E8"> plugh</span><span style="color:#F97583">=</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${xyzzy</span><span style="color:#F97583">:?</span><span style="color:#E1E4E8">no}</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${xyzzy</span><span style="color:#F97583">:?</span><span style="color:#E1E4E8">no}</span></span>
 <span class="line"><span style="color:#B392F0">bash:</span><span style="color:#9ECBFF"> xyzzy:</span><span style="color:#9ECBFF"> no</span><span style="color:#6A737D"> # 因為 xyzzy 沒有設定，所以發生錯誤</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${plugh</span><span style="color:#F97583">:?</span><span style="color:#E1E4E8">no}</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${plugh</span><span style="color:#F97583">:?</span><span style="color:#E1E4E8">no}</span></span>
 <span class="line"><span style="color:#B392F0">bash:</span><span style="color:#9ECBFF"> plugh:</span><span style="color:#9ECBFF"> no</span><span style="color:#6A737D"> # 因為 plugh 是空字串，所以發生錯誤</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${xyzzy?no}</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${xyzzy?no}</span></span>
 <span class="line"><span style="color:#B392F0">bash:</span><span style="color:#9ECBFF"> xyzzy:</span><span style="color:#9ECBFF"> no</span><span style="color:#6A737D"> # 因為 xyzzy 沒有設定，所以發生錯誤</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${plugh?no} </span><span style="color:#6A737D"># plugh 是空字串，但有設定，所以沒發生錯誤</span></span></code></pre>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${plugh?no} </span><span style="color:#6A737D"># plugh 是空字串，但有設定，所以沒發生錯誤</span></span></code></pre>
 <p>cheat sheet：
 <img src="https://i.imgur.com/tTjuM0S.png" alt="">
 cheat sheet 中文版：
@@ -204,12 +204,12 @@ cheat sheet 中文版：
 <span class="line"><span style="color:#F97583">done</span></span></code></pre>
 <h3 id="刪除取代替換文字">刪除取代替換文字</h3>
 <p><code>#</code> 井字號的使用：從左邊刪除</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> path</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">${PATH}</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${path}</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> path</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">${PATH}</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${path}</span></span>
 <span class="line"><span style="color:#B392F0">/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${path</span><span style="color:#F97583">#/*</span><span style="color:#E1E4E8">local</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">bin</span><span style="color:#F97583">:</span><span style="color:#E1E4E8">} </span><span style="color:#6A737D"># 把前面的 /usr/local/bin: 拿掉</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${path</span><span style="color:#F97583">#/*</span><span style="color:#E1E4E8">local</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">bin</span><span style="color:#F97583">:</span><span style="color:#E1E4E8">} </span><span style="color:#6A737D"># 把前面的 /usr/local/bin: 拿掉</span></span>
 <span class="line"><span style="color:#B392F0">/usr/bin:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${path</span><span style="color:#F97583">##/*:</span><span style="color:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${path</span><span style="color:#F97583">##/*:</span><span style="color:#E1E4E8">}</span></span>
 <span class="line"><span style="color:#B392F0">:/home/dmtsai/bin</span></span>
 <span class="line"><span style="color:#6A737D"># /usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin</span></span></code></pre>
 <p>說明：</p>
@@ -217,25 +217,22 @@ cheat sheet 中文版：
 <p><code>##</code> 代表從變數內容的最前面開始向右刪除，且僅刪除最長的那個</p>
 <p><code>*</code> 是萬用字元，代表0到無窮多個字元</p>
 <p><code>%</code> 的使用：從右邊刪除</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${path}</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${path}</span></span>
 <span class="line"><span style="color:#B392F0">/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${path</span><span style="color:#F97583">%:*</span><span style="color:#E1E4E8">bin}</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${path</span><span style="color:#F97583">%:*</span><span style="color:#E1E4E8">bin}</span></span>
 <span class="line"><span style="color:#B392F0">/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin</span></span>
 <span class="line"><span style="color:#6A737D"># /usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${path</span><span style="color:#F97583">%%:*</span><span style="color:#E1E4E8">bin}</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${path</span><span style="color:#F97583">%%:*</span><span style="color:#E1E4E8">bin}</span></span>
 <span class="line"><span style="color:#B392F0">/usr/local/bin</span></span>
 <span class="line"><span style="color:#6A737D"># /usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin</span></span></code></pre>
 <p>取代：</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${path}</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${path}</span></span>
 <span class="line"><span style="color:#B392F0">/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${path</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">sbin</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">SBIN} </span><span style="color:#6A737D"># 兩斜線中間的是舊字串，右邊的是新字串</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${path</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">sbin</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">SBIN} </span><span style="color:#6A737D"># 兩斜線中間的是舊字串，右邊的是新字串</span></span>
 <span class="line"><span style="color:#B392F0">/usr/local/bin:/usr/bin:/usr/local/SBIN:/usr/sbin:/home/dmtsai/.local/bin:/home/dmtsai/bin</span></span>
 <span class="line"><span style="color:#6A737D"># 第一個符合 sbin 的被取代</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> echo ${path</span><span style="color:#F97583">//</span><span style="color:#E1E4E8">sbin</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">SBIN}</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> echo ${path</span><span style="color:#F97583">//</span><span style="color:#E1E4E8">sbin</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">SBIN}</span></span>
 <span class="line"><span style="color:#6A737D"># 兩條斜線的話就是所有符合的都被取代</span></span></code></pre>
 <p>cheat sheet
-<img src="https://i.imgur.com/noJH4G0.png" alt=""></p>  </div> </article> <aside class="hidden lg:block"> <nav class="sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto" aria-label="Contents"> <h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-400">
-Contents
-</h2> <ul class="mt-4 space-y-2 text-sm"> <li class> <a href="#變數" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">1. </span> 變數 </a> </li><li class="pl-4"> <a href="#常用指令" class="block leading-snug text-neutral-600 hover:text-neutral-900">  常用指令 </a> </li><li class="pl-4"> <a href="#assign-變數用法" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Assign 變數用法 </a> </li><li class="pl-4"> <a href="#特殊變數" class="block leading-snug text-neutral-600 hover:text-neutral-900">  特殊變數 </a> </li><li class="pl-4"> <a href="#特殊操作子" class="block leading-snug text-neutral-600 hover:text-neutral-900">  特殊操作子 </a> </li> </ul> </nav> </aside> </div>  </main> <footer class="border-t border-neutral-200 mt-20"> <div class="mx-auto max-w-3xl px-6 py-8 text-sm text-neutral-500">
-© 2026 Anthony Chao
-</div> </footer> </body></html>
+<img src="https://i.imgur.com/noJH4G0.png" alt=""></p>
+</div></article><aside class="hidden lg:block"><nav class="sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto" aria-label="Contents"><h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-400">Contents</h2><ul class="mt-4 space-y-2 text-sm"><li class><a href="#變數" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">1. </span>變數</a></li><li class="pl-4"><a href="#常用指令" class="block leading-snug text-neutral-600 hover:text-neutral-900">常用指令</a></li><li class="pl-4"><a href="#assign-變數用法" class="block leading-snug text-neutral-600 hover:text-neutral-900">Assign 變數用法</a></li><li class="pl-4"><a href="#特殊變數" class="block leading-snug text-neutral-600 hover:text-neutral-900">特殊變數</a></li><li class="pl-4"><a href="#特殊操作子" class="block leading-snug text-neutral-600 hover:text-neutral-900">特殊操作子</a></li></ul></nav></aside></div></main><footer class="border-t border-neutral-200 mt-20"><div class="mx-auto max-w-3xl px-6 py-8 text-sm text-neutral-500">© 2026 Anthony Chao</div></footer></body></html>

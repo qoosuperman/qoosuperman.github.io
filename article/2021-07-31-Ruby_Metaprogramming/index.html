@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v6.2.1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Synopsis of Ruby Metaprgramming | Anthony Chao</title><meta name="description" content="Synopsis of Ruby Metaprgramming"><link rel="canonical" href="https://qoosuperman.github.io/article/2021-07-31-Ruby_Metaprogramming/"><meta property="og:title" content="Synopsis of Ruby Metaprgramming | Anthony Chao"><meta property="og:description" content="Synopsis of Ruby Metaprgramming"><meta property="og:url" content="https://qoosuperman.github.io/article/2021-07-31-Ruby_Metaprogramming/"><meta property="og:image" content="https://images.unsplash.com/photo-1627637819794-fba32f82be16?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&#38;ixlib=rb-1.2.1&#38;auto=format&#38;fit=crop&#38;w=1789&#38;q=80"><link rel="alternate" type="application/rss+xml" title="Anthony Chao" href="/rss.xml"><link rel="stylesheet" href="/_astro/BaseLayout.Cl5ith9C.css"></head> <body class="bg-white text-neutral-900 antialiased"> <header class="border-b border-neutral-200"> <div class="mx-auto max-w-3xl px-6 py-6 flex items-center justify-between"> <a href="/" class="font-semibold text-lg">Anthony Chao</a> <nav class="flex gap-6 text-sm text-neutral-600"> <a href="/" class="hover:text-neutral-900">Home</a> <a href="/about" class="hover:text-neutral-900">About</a> <a href="/tags" class="hover:text-neutral-900">Tags</a> <a href="/archive" class="hover:text-neutral-900">Archive</a> <a href="/rss.xml" class="hover:text-neutral-900">RSS</a> </nav> </div> </header> <main class="mx-auto max-w-7xl px-6 py-10">   <div class="lg:grid lg:grid-cols-[1fr_minmax(0,45rem)_1fr] lg:gap-8"> <div class="hidden lg:block"></div> <article class="mx-auto min-w-0 max-w-3xl lg:max-w-none"> <img src="https://images.unsplash.com/photo-1627637819794-fba32f82be16?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&#38;ixlib=rb-1.2.1&#38;auto=format&#38;fit=crop&#38;w=1789&#38;q=80" alt="" class="w-full h-64 object-cover rounded-lg mb-8" loading="eager"> <header class="mb-8"> <h1 class="text-3xl font-bold leading-tight">Synopsis of Ruby Metaprgramming</h1>  <div class="mt-3 text-sm text-neutral-500 flex flex-wrap gap-x-4 gap-y-1"> <time datetime="2021-07-31T22:26:24.000Z">2021-07-31</time>  <span class="flex flex-wrap gap-2"> <a href="/tags/Ruby/" class="hover:text-neutral-900">#Ruby</a> </span> </div> </header> <div class="prose prose-neutral max-w-none">  <ul>
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.5.1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Synopsis of Ruby Metaprgramming | Anthony Chao</title><meta name="description" content="Synopsis of Ruby Metaprgramming"><link rel="canonical" href="https://qoosuperman.github.io/article/2021-07-31-Ruby_Metaprogramming/"><meta property="og:title" content="Synopsis of Ruby Metaprgramming | Anthony Chao"><meta property="og:description" content="Synopsis of Ruby Metaprgramming"><meta property="og:url" content="https://qoosuperman.github.io/article/2021-07-31-Ruby_Metaprogramming/"><meta property="og:image" content="https://images.unsplash.com/photo-1627637819794-fba32f82be16?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&amp;ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=1789&amp;q=80"><link rel="alternate" type="application/rss+xml" title="Anthony Chao" href="/rss.xml"><link rel="stylesheet" href="/_astro/BaseLayout.BQQtg-_1.css"></head><body class="bg-white text-neutral-900 antialiased"><header class="border-b border-neutral-200"><div class="mx-auto max-w-3xl px-6 py-6 flex items-center justify-between"><a href="/" class="font-semibold text-lg">Anthony Chao</a><nav class="flex gap-6 text-sm text-neutral-600"><a href="/" class="hover:text-neutral-900">Home</a><a href="/about" class="hover:text-neutral-900">About</a><a href="/tags" class="hover:text-neutral-900">Tags</a><a href="/archive" class="hover:text-neutral-900">Archive</a><a href="/rss.xml" class="hover:text-neutral-900">RSS</a></nav></div></header><main class="mx-auto max-w-7xl px-6 py-10"><div class="lg:grid lg:grid-cols-[1fr_minmax(0,45rem)_1fr] lg:gap-8"><div class="hidden lg:block"></div><article class="mx-auto min-w-0 max-w-3xl lg:max-w-none"><img src="https://images.unsplash.com/photo-1627637819794-fba32f82be16?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&amp;ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=1789&amp;q=80" alt="" class="w-full h-64 object-cover rounded-lg mb-8" loading="eager"><header class="mb-8"><h1 class="text-3xl font-bold leading-tight">Synopsis of Ruby Metaprgramming</h1><div class="mt-3 text-sm text-neutral-500 flex flex-wrap gap-x-4 gap-y-1"><time datetime="2021-07-31T22:26:24.000Z">2021-07-31</time><span class="flex flex-wrap gap-2"><a href="/tags/Ruby/" class="hover:text-neutral-900">#Ruby</a></span></div></header><div class="prose prose-neutral max-w-none"><ul>
 <li><a href="#ch1-object-model">Chapter1 Object model</a></li>
 <li><a href="#ch2-method">Chapter2 Method</a></li>
 <li><a href="#ch3-blocks">Chapter3 Blocks</a></li>
@@ -18,25 +18,25 @@
 <p><img src="https://i.imgur.com/Qp1HjYa.png" alt="method-come-from-class"></p>
 <p>有幾個很容易 confuse 的點：在 ruby 裡面幾乎所有東西都是 object，連 class 也是 object，那每個 class 屬於什麼 class?</p>
 <p>答案是 Class，然後 Class 的 class 還是 Class</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> String</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">class</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> String</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">class</span></span>
 <span class="line"><span style="color:#79B8FF">Class</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> Class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">class</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> Class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">class</span></span>
 <span class="line"><span style="color:#79B8FF">Class</span></span></code></pre>
 <p>ruby 另一個很容易讓人混淆的部分就是： Class 的 superclass 是 module</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> Class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
-<span class="line"><span style="color:#E1E4E8"> => </span><span style="color:#79B8FF">Module</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> Class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
+<span class="line"><span style="color:#E1E4E8"> =&gt; </span><span style="color:#79B8FF">Module</span></span></code></pre>
 <p>所以 Module 的概念跟 Class 其實非常接近，儘管在 ruby 裡面這兩個東西很多場合可以替換，但為了表明 code 意圖，最好按照 convention 來使用</p>
 <p>就像前面，MyClass 定義他下面的 object 有哪些 instance_methods，Class 也會定義各個 class (像是 String) 的 instance_methods</p>
 <p>這下面的 false 表示忽略繼承來的方法，而 Class 的 superclass 是 Module，所以這也代表 Class 比起 Module 多了一下這些方法</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> Class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> Class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#E1E4E8">[</span><span style="color:#79B8FF">:allocate</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:superclass</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:new</span><span style="color:#E1E4E8">]</span></span></code></pre>
 <p>其中我們可以用 superclass 看到這個 class 繼承自哪一個 class</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#79B8FF">2.6</span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8"> :</span><span style="color:#79B8FF">012</span><span style="color:#F97583"> ></span><span style="color:#79B8FF"> Array</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
-<span class="line"><span style="color:#E1E4E8"> => </span><span style="color:#79B8FF">Object</span></span>
-<span class="line"><span style="color:#79B8FF">2.6</span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8"> :</span><span style="color:#79B8FF">013</span><span style="color:#F97583"> ></span><span style="color:#79B8FF"> Object</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
-<span class="line"><span style="color:#E1E4E8"> => </span><span style="color:#79B8FF">BasicObject</span></span>
-<span class="line"><span style="color:#79B8FF">2.6</span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8"> :</span><span style="color:#79B8FF">014</span><span style="color:#F97583"> ></span><span style="color:#79B8FF"> BasicObject</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
-<span class="line"><span style="color:#E1E4E8"> => </span><span style="color:#79B8FF">nil</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#79B8FF">2.6</span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8"> :</span><span style="color:#79B8FF">012</span><span style="color:#F97583"> &gt;</span><span style="color:#79B8FF"> Array</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
+<span class="line"><span style="color:#E1E4E8"> =&gt; </span><span style="color:#79B8FF">Object</span></span>
+<span class="line"><span style="color:#79B8FF">2.6</span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8"> :</span><span style="color:#79B8FF">013</span><span style="color:#F97583"> &gt;</span><span style="color:#79B8FF"> Object</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
+<span class="line"><span style="color:#E1E4E8"> =&gt; </span><span style="color:#79B8FF">BasicObject</span></span>
+<span class="line"><span style="color:#79B8FF">2.6</span><span style="color:#E1E4E8">.</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8"> :</span><span style="color:#79B8FF">014</span><span style="color:#F97583"> &gt;</span><span style="color:#79B8FF"> BasicObject</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
+<span class="line"><span style="color:#E1E4E8"> =&gt; </span><span style="color:#79B8FF">nil</span></span></code></pre>
 <h2 id="constants">Constants</h2>
 <p>在 ruby 裡面任何大寫開頭的字都是 constant，包括 class 跟 module 的名字，而且 constant 是可以改的，雖然會跳警告</p>
 <p>因此我們可以把 String 這個 class 名字改掉，系統就會崩潰</p>
@@ -54,10 +54,10 @@
 <p>特別的是 Module 本身有一個 instance method <code>constants</code>，還有一個 class method <code>constants</code>
 instance method 這個會回傳當前 scope 的所有 constant，就像文件系統的 ls
 class method 這會回傳所有 root level 的 constant，包括 class name</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> M</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">constants</span></span>
-<span class="line"><span style="color:#E1E4E8"> => [</span><span style="color:#79B8FF">:C</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:Y</span><span style="color:#E1E4E8">]</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> M</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">constants</span></span>
+<span class="line"><span style="color:#E1E4E8"> =&gt; [</span><span style="color:#79B8FF">:C</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:Y</span><span style="color:#E1E4E8">]</span></span>
 <span class="line"><span style="color:#79B8FF">Module</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">constants</span></span>
-<span class="line"><span style="color:#E1E4E8"> => [</span><span style="color:#79B8FF">:NotImplementedError</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:NameError</span><span style="color:#E1E4E8">,...]</span></span></code></pre>
+<span class="line"><span style="color:#E1E4E8"> =&gt; [</span><span style="color:#79B8FF">:NotImplementedError</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:NameError</span><span style="color:#E1E4E8">,...]</span></span></code></pre>
 <h2 id="ancestors-chain--method-lookup">Ancestors chain / method lookup</h2>
 <p>在 ruby 裡面要找到物件裡面的方法，尋找的方式是往右一步再往上尋找，像是下面這樣</p>
 <p>比較特別的是 module 也會在這個 ancestors chain 裡面，如果使用 include，會放在 ancestor chain 裡面這個 class 上面，如果使用 prepend，就會放在下面
@@ -89,9 +89,9 @@ class method 這會回傳所有 root level 的 constant，包括 class name</p>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> obj </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> MyClass</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">testing_self</span></span>
-<span class="line"><span style="color:#F97583">&#x3C;</span><span style="color:#6A737D">#MyClass.... @var=11></span></span></code></pre>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> obj </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> MyClass</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">testing_self</span></span>
+<span class="line"><span style="color:#F97583">&lt;</span><span style="color:#6A737D">#MyClass.... @var=11&gt;</span></span></code></pre>
 <h2 id="refine">Refine</h2>
 <p>refine 是另一個 open class 的方式，他可以避免原本 open class 的全域修改，但也可能造成其他預料不到的問題…</p>
 <p>refine 的作用只在三種情況生效：</p>
@@ -114,7 +114,7 @@ class method 這會回傳所有 root level 的 constant，包括 class name</p>
 <span class="line"><span style="color:#9ECBFF">  'my_string'</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">reverse</span><span style="color:#6A737D"> # 'esrever'</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#9ECBFF"> 'my_string'</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">reverse</span><span style="color:#6A737D"> # ngirts_ym</span></span></code></pre>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#9ECBFF"> 'my_string'</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">reverse</span><span style="color:#6A737D"> # ngirts_ym</span></span></code></pre>
 <p>可能造成的問題，可以參考下面的例子：
 雖然我們在 refine 裡面修改了 MyClass 的 my_method</p>
 <p>但 MyClass 裡面 another_method 調用 my_method 是在使用 using 之前，所以還是沒有修改的那個</p>
@@ -144,19 +144,19 @@ class method 這會回傳所有 root level 的 constant，包括 class name</p>
 <p>在 ruby 這種動態語言裡面，可以用一些方式減少重複定義類似的 method，其中比較常見的像是 <code>define_method</code> 跟 <code>method_missing</code> 這兩種方式</p>
 <h2 id="send--dynamic-dispatch"><code>send</code> / Dynamic Dispatch</h2>
 <p>要搭配動態方法，很容易需要搭配 <code>send</code> 這個 method</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">my_method</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">)</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">my_method</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#6A737D"># 會等於</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">send</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">:my_method</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">send</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">:my_method</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">)</span></span></code></pre>
 <p>因為 method 名字變成了參數，所以你可以在最後一步才去改變要使用哪一個 method，這技巧叫做 Dynamic Dispatch，以 pry 的例子來看看 send 可以怎麼使用</p>
 <p>pry 本身有一些 attributes，然後有 refresh 這個 method(目前最新版本的似乎已經拿掉)，可以把某些 attribute 改成丟進去的參數，其他的 attribute 回歸預設值，像是下面這樣</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> pry </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> Pry</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">memory_size</span><span style="color:#6A737D"> # 100</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">memory_size</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 101</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">memory_size</span><span style="color:#6A737D"> # 101</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">quiet</span><span style="color:#6A737D">       # true</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">refresh</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">quiet:</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">) </span><span style="color:#6A737D"># 同時把 quiet 設成 false，把其他 attribute 回歸預設值</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">memory_size</span><span style="color:#6A737D"> # 100   memory_size 被回歸 default 值</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">quiet</span><span style="color:#6A737D">       # false</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> pry </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> Pry</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">memory_size</span><span style="color:#6A737D"> # 100</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">memory_size</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 101</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">memory_size</span><span style="color:#6A737D"> # 101</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">quiet</span><span style="color:#6A737D">       # true</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">refresh</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">quiet:</span><span style="color:#79B8FF"> false</span><span style="color:#E1E4E8">) </span><span style="color:#6A737D"># 同時把 quiet 設成 false，把其他 attribute 回歸預設值</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">memory_size</span><span style="color:#6A737D"> # 100   memory_size 被回歸 default 值</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> pry.</span><span style="color:#B392F0">quiet</span><span style="color:#6A737D">       # false</span></span></code></pre>
 <p>如果用直觀的寫法可能會寫成：</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> refresh</span><span style="color:#E1E4E8">(options </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> {})</span></span>
 <span class="line"><span style="color:#E1E4E8">  defaults[</span><span style="color:#79B8FF">:memory_size</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> Pry</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">memory_size</span><span style="color:#6A737D"> # class method 會直接拿到預設值</span></span>
@@ -192,7 +192,7 @@ class method 這會回傳所有 root level 的 constant，包括 class name</p>
 <span class="line"><span style="color:#FFAB70">    info</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> @data_source.</span><span style="color:#B392F0">get_mouse_info</span><span style="color:#E1E4E8">(@id)</span></span>
 <span class="line"><span style="color:#FFAB70">    price</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> @data_source.</span><span style="color:#B392F0">get_mouse_price</span><span style="color:#E1E4E8">(@id)</span></span>
 <span class="line"><span style="color:#FFAB70">    result</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> "Mouse: </span><span style="color:#9ECBFF">#{info}</span><span style="color:#9ECBFF"> ($</span><span style="color:#9ECBFF">#{price}</span><span style="color:#9ECBFF">)"</span></span>
-<span class="line"><span style="color:#F97583">    return</span><span style="color:#9ECBFF"> "* </span><span style="color:#9ECBFF">#{result}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> price </span><span style="color:#F97583">>=</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#9ECBFF"> "* </span><span style="color:#9ECBFF">#{result}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> price </span><span style="color:#F97583">&gt;=</span><span style="color:#79B8FF"> 100</span></span>
 <span class="line"><span style="color:#E1E4E8">    result</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"></span>
@@ -200,7 +200,7 @@ class method 這會回傳所有 root level 的 constant，包括 class name</p>
 <span class="line"><span style="color:#FFAB70">    info</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> @data_source.</span><span style="color:#B392F0">get_cpu_info</span><span style="color:#E1E4E8">(@id)</span></span>
 <span class="line"><span style="color:#FFAB70">    price</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> @data_source.</span><span style="color:#B392F0">get_cpu_price</span><span style="color:#E1E4E8">(@id)</span></span>
 <span class="line"><span style="color:#FFAB70">    result</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> "Cpu: </span><span style="color:#9ECBFF">#{info}</span><span style="color:#9ECBFF"> ($</span><span style="color:#9ECBFF">#{price}</span><span style="color:#9ECBFF">)"</span></span>
-<span class="line"><span style="color:#F97583">    return</span><span style="color:#9ECBFF"> "* </span><span style="color:#9ECBFF">#{result}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> price </span><span style="color:#F97583">>=</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#9ECBFF"> "* </span><span style="color:#9ECBFF">#{result}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> price </span><span style="color:#F97583">&gt;=</span><span style="color:#79B8FF"> 100</span></span>
 <span class="line"><span style="color:#E1E4E8">    result</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span></code></pre>
@@ -217,7 +217,7 @@ class method 這會回傳所有 root level 的 constant，包括 class name</p>
 <span class="line"><span style="color:#FFAB70">      info</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> @data_source.</span><span style="color:#B392F0">send</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"get_</span><span style="color:#9ECBFF">#{name}</span><span style="color:#9ECBFF">_info"</span><span style="color:#E1E4E8">, @id)</span></span>
 <span class="line"><span style="color:#FFAB70">      price</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> @data_source.</span><span style="color:#B392F0">send</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"get_</span><span style="color:#9ECBFF">#{name}</span><span style="color:#9ECBFF">_price"</span><span style="color:#E1E4E8">, @id)</span></span>
 <span class="line"><span style="color:#FFAB70">      result</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> "</span><span style="color:#9ECBFF">#{name.</span><span style="color:#B392F0">capitalize</span><span style="color:#9ECBFF">}</span><span style="color:#9ECBFF">: </span><span style="color:#9ECBFF">#{info}</span><span style="color:#9ECBFF"> ($</span><span style="color:#9ECBFF">#{price}</span><span style="color:#9ECBFF">)"</span></span>
-<span class="line"><span style="color:#F97583">      return</span><span style="color:#9ECBFF"> "* </span><span style="color:#9ECBFF">#{result}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> price </span><span style="color:#F97583">>=</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"><span style="color:#F97583">      return</span><span style="color:#9ECBFF"> "* </span><span style="color:#9ECBFF">#{result}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> price </span><span style="color:#F97583">&gt;=</span><span style="color:#79B8FF"> 100</span></span>
 <span class="line"><span style="color:#E1E4E8">      result</span></span>
 <span class="line"><span style="color:#F97583">    end</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
@@ -245,7 +245,7 @@ ex.</p>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> c </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> MyClass</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> c </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> MyClass</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span></span>
 <span class="line"><span style="color:#6A737D"># _to? (從 respond_to? 來的)</span></span></code></pre>
 <h2 id="method_missing--ghost-method--dynamic-proxy">method_missing / Ghost Method / Dynamic Proxy</h2>
 <p>在 ruby 裡面要找某個 receiver 的 method，會從他的 ancestors chain 一路往上查找，如果都沒有，他會 call <code>method_missing</code> 這個 method，他是 BasicObject 的 private method，又所有物件都會繼承 BasicObject，所以大家都有這個 method</p>
@@ -260,8 +260,8 @@ ex.</p>
 <p>如果自己有這個 method 名字的 key，那就回傳這個值，如果這個方法用 <code>=</code> 結尾，那就把這個 key value pair 加進來</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#79B8FF">ALLOWED_SUFFIXES</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> %w[? ! = _]</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">freeze</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> method_missing</span><span style="color:#E1E4E8">(method_name, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">blk) </span><span style="color:#6A737D"># rubocop:disable Style/MethodMissing</span></span>
-<span class="line"><span style="color:#F97583">  return</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">.[](method_name, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">blk) </span><span style="color:#F97583">if</span><span style="color:#B392F0"> key?</span><span style="color:#E1E4E8">(method_name)</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> method_missing</span><span style="color:#E1E4E8">(method_name, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">blk) </span><span style="color:#6A737D"># rubocop:disable Style/MethodMissing</span></span>
+<span class="line"><span style="color:#F97583">  return</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">.[](method_name, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">blk) </span><span style="color:#F97583">if</span><span style="color:#B392F0"> key?</span><span style="color:#E1E4E8">(method_name)</span></span>
 <span class="line"><span style="color:#E1E4E8">  name, suffix </span><span style="color:#F97583">=</span><span style="color:#B392F0"> method_name_and_suffix</span><span style="color:#E1E4E8">(method_name)</span></span>
 <span class="line"><span style="color:#F97583">  case</span><span style="color:#E1E4E8"> suffix</span></span>
 <span class="line"><span style="color:#F97583">  when</span><span style="color:#9ECBFF"> '='</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">freeze</span></span>
@@ -302,7 +302,7 @@ ex.</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> Ghee</span></span>
 <span class="line"><span style="color:#F97583">  module</span><span style="color:#B392F0"> API</span></span>
 <span class="line"><span style="color:#F97583">    module</span><span style="color:#B392F0"> Gists</span></span>
-<span class="line"><span style="color:#F97583">      class</span><span style="color:#B392F0"> Proxy</span><span style="color:#F97583"> &#x3C;</span><span style="color:#79B8FF"> :Ghee</span><span style="color:#E1E4E8">::</span><span style="color:#79B8FF">ResourceProxy</span></span>
+<span class="line"><span style="color:#F97583">      class</span><span style="color:#B392F0"> Proxy</span><span style="color:#F97583"> &lt;</span><span style="color:#79B8FF"> :Ghee</span><span style="color:#E1E4E8">::</span><span style="color:#79B8FF">ResourceProxy</span></span>
 <span class="line"><span style="color:#F97583">        def</span><span style="color:#B392F0"> star</span></span>
 <span class="line"><span style="color:#E1E4E8">          connection.</span><span style="color:#B392F0">put</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"</span><span style="color:#9ECBFF">#{path_prefix}</span><span style="color:#9ECBFF">/star"</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">status</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">==</span><span style="color:#79B8FF"> 204</span></span>
 <span class="line"><span style="color:#F97583">        end</span></span>
@@ -313,8 +313,8 @@ ex.</p>
 <span class="line"></span>
 <span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> Ghee</span></span>
 <span class="line"><span style="color:#F97583">  class</span><span style="color:#B392F0"> ResourceProxy</span></span>
-<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> method_missing</span><span style="color:#E1E4E8">(message, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block)</span></span>
-<span class="line"><span style="color:#E1E4E8">      subject.</span><span style="color:#B392F0">send</span><span style="color:#E1E4E8">(message, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block)</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> method_missing</span><span style="color:#E1E4E8">(message, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block)</span></span>
+<span class="line"><span style="color:#E1E4E8">      subject.</span><span style="color:#B392F0">send</span><span style="color:#E1E4E8">(message, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block)</span></span>
 <span class="line"><span style="color:#F97583">    end</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> subject</span></span>
@@ -339,7 +339,7 @@ ex.</p>
 <span class="line"><span style="color:#FFAB70">    info</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> @data_source.</span><span style="color:#B392F0">get_mouse_info</span><span style="color:#E1E4E8">(@id)</span></span>
 <span class="line"><span style="color:#FFAB70">    price</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> @data_source.</span><span style="color:#B392F0">get_mouse_price</span><span style="color:#E1E4E8">(@id)</span></span>
 <span class="line"><span style="color:#FFAB70">    result</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> "Mouse: </span><span style="color:#9ECBFF">#{info}</span><span style="color:#9ECBFF"> ($</span><span style="color:#9ECBFF">#{price}</span><span style="color:#9ECBFF">)"</span></span>
-<span class="line"><span style="color:#F97583">    return</span><span style="color:#9ECBFF"> "* </span><span style="color:#9ECBFF">#{result}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> price </span><span style="color:#F97583">>=</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#9ECBFF"> "* </span><span style="color:#9ECBFF">#{result}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> price </span><span style="color:#F97583">&gt;=</span><span style="color:#79B8FF"> 100</span></span>
 <span class="line"><span style="color:#E1E4E8">    result</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"></span>
@@ -347,7 +347,7 @@ ex.</p>
 <span class="line"><span style="color:#FFAB70">    info</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> @data_source.</span><span style="color:#B392F0">get_cpu_info</span><span style="color:#E1E4E8">(@id)</span></span>
 <span class="line"><span style="color:#FFAB70">    price</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> @data_source.</span><span style="color:#B392F0">get_cpu_price</span><span style="color:#E1E4E8">(@id)</span></span>
 <span class="line"><span style="color:#FFAB70">    result</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> "Cpu: </span><span style="color:#9ECBFF">#{info}</span><span style="color:#9ECBFF"> ($</span><span style="color:#9ECBFF">#{price}</span><span style="color:#9ECBFF">)"</span></span>
-<span class="line"><span style="color:#F97583">    return</span><span style="color:#9ECBFF"> "* </span><span style="color:#9ECBFF">#{result}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> price </span><span style="color:#F97583">>=</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#9ECBFF"> "* </span><span style="color:#9ECBFF">#{result}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> price </span><span style="color:#F97583">&gt;=</span><span style="color:#79B8FF"> 100</span></span>
 <span class="line"><span style="color:#E1E4E8">    result</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span></code></pre>
@@ -363,7 +363,7 @@ ex.</p>
 <span class="line"><span style="color:#FFAB70">    info</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> @data_source.</span><span style="color:#B392F0">send</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"get_</span><span style="color:#9ECBFF">#{name}</span><span style="color:#9ECBFF">_info"</span><span style="color:#E1E4E8">, @id)</span></span>
 <span class="line"><span style="color:#FFAB70">    price</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> @data_source.</span><span style="color:#B392F0">send</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"get_</span><span style="color:#9ECBFF">#{name}</span><span style="color:#9ECBFF">_price"</span><span style="color:#E1E4E8">, @id)</span></span>
 <span class="line"><span style="color:#FFAB70">    result</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> "</span><span style="color:#9ECBFF">#{name.</span><span style="color:#B392F0">capitalize</span><span style="color:#9ECBFF">}</span><span style="color:#9ECBFF">: </span><span style="color:#9ECBFF">#{info}</span><span style="color:#9ECBFF"> ($</span><span style="color:#9ECBFF">#{price}</span><span style="color:#9ECBFF">)"</span></span>
-<span class="line"><span style="color:#F97583">    return</span><span style="color:#9ECBFF"> "* </span><span style="color:#9ECBFF">#{result}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> price </span><span style="color:#F97583">>=</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#9ECBFF"> "* </span><span style="color:#9ECBFF">#{result}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> price </span><span style="color:#F97583">&gt;=</span><span style="color:#79B8FF"> 100</span></span>
 <span class="line"><span style="color:#E1E4E8">    result</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span></code></pre>
@@ -386,21 +386,21 @@ ex.</p>
 <p>undef method 則是自己的方法 / 繼承來的方法都刪除</p>
 <p>什麼時候會用到他們呢？可以參考 xml builder 這個 library</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">require</span><span style="color:#9ECBFF"> 'builder'</span></span>
-<span class="line"><span style="color:#FFAB70">xml</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> Builder</span><span style="color:#E1E4E8">::</span><span style="color:#79B8FF">XmlMarkup</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">:target</span><span style="color:#E1E4E8"> => </span><span style="color:#79B8FF">STDOUT</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:indent</span><span style="color:#E1E4E8">=></span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#FFAB70">xml</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> Builder</span><span style="color:#E1E4E8">::</span><span style="color:#79B8FF">XmlMarkup</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">:target</span><span style="color:#E1E4E8"> =&gt; </span><span style="color:#79B8FF">STDOUT</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:indent</span><span style="color:#E1E4E8">=&gt;</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#E1E4E8">xml.</span><span style="color:#B392F0">semester</span><span style="color:#E1E4E8"> {</span></span>
 <span class="line"><span style="color:#E1E4E8">  xml.</span><span style="color:#B392F0">class</span><span style="color:#9ECBFF"> 'Class1'</span></span>
 <span class="line"><span style="color:#E1E4E8">  xml.</span><span style="color:#B392F0">class</span><span style="color:#9ECBFF"> 'Class2'</span></span>
 <span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
 <p>這段 code 會產生這樣的 xml:</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="xml"><code><span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">semester</span><span style="color:#E1E4E8">></span></span>
-<span class="line"><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">class</span><span style="color:#E1E4E8">>Class1&#x3C;/</span><span style="color:#85E89D">class</span><span style="color:#E1E4E8">></span></span>
-<span class="line"><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">class</span><span style="color:#E1E4E8">>Class2&#x3C;/</span><span style="color:#85E89D">class</span><span style="color:#E1E4E8">></span></span>
-<span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">semester</span><span style="color:#E1E4E8">></span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="xml"><code><span class="line"><span style="color:#E1E4E8">&lt;</span><span style="color:#85E89D">semester</span><span style="color:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="color:#E1E4E8">  &lt;</span><span style="color:#85E89D">class</span><span style="color:#E1E4E8">&gt;Class1&lt;/</span><span style="color:#85E89D">class</span><span style="color:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="color:#E1E4E8">  &lt;</span><span style="color:#85E89D">class</span><span style="color:#E1E4E8">&gt;Class2&lt;/</span><span style="color:#85E89D">class</span><span style="color:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="color:#E1E4E8">&lt;/</span><span style="color:#85E89D">semester</span><span style="color:#E1E4E8">&gt;</span></span></code></pre>
 <p>但 class 是 ruby 裡面繼承自 Object 的 method，他是怎麼避免的？
 原來他是把這些方法都 undefine 掉，只保留所有的保留方法(以 <code>_</code> 為開頭的方法)，還有 instance_eval 這個方法</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> BlankSlate</span></span>
 <span class="line"><span style="color:#F97583">  def</span><span style="color:#B392F0"> self.hide</span><span style="color:#E1E4E8">(name)</span></span>
-<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> instance_methods.</span><span style="color:#B392F0">include?</span><span style="color:#E1E4E8">(name.</span><span style="color:#B392F0">blank_slate_as_name</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">&#x26;&#x26;</span><span style="color:#E1E4E8"> name </span><span style="color:#F97583">!~</span><span style="color:#DBEDFF"> /^(_|instance_eval)/</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> instance_methods.</span><span style="color:#B392F0">include?</span><span style="color:#E1E4E8">(name.</span><span style="color:#B392F0">blank_slate_as_name</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">&amp;&amp;</span><span style="color:#E1E4E8"> name </span><span style="color:#F97583">!~</span><span style="color:#DBEDFF"> /^(_|instance_eval)/</span></span>
 <span class="line"><span style="color:#E1E4E8">    undef_method name</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#E1E4E8">  ....</span></span>
@@ -501,7 +501,7 @@ ex.</p>
 <span class="line"><span style="color:#FFAB70">obj</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> MyClass</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">obj.</span><span style="color:#B392F0">instance_eval</span><span style="color:#F97583"> do</span></span>
-<span class="line"><span style="color:#79B8FF">  self</span><span style="color:#6A737D">      # &#x3C;MyClass:0x3.. @v=1></span></span>
+<span class="line"><span style="color:#79B8FF">  self</span><span style="color:#6A737D">      # &lt;MyClass:0x3.. @v=1&gt;</span></span>
 <span class="line"><span style="color:#E1E4E8">  @v        </span><span style="color:#6A737D"># 1</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
@@ -549,21 +549,21 @@ ex.</p>
 <span class="line"><span style="color:#E1E4E8">inc.</span><span style="color:#B392F0">call</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">) </span><span style="color:#6A737D"># 3</span></span></code></pre>
 <p>這個技巧叫做 deferred evaluation，延遲一些時間再執行的意思</p>
 <p>Lambda 則有兩種表示方式</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#FFAB70">p</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> -></span><span style="color:#E1E4E8">(x) { x </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8"> }</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#FFAB70">p</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> -&gt;</span><span style="color:#E1E4E8">(x) { x </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8"> }</span></span>
 <span class="line"><span style="color:#FFAB70">p</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> lambda</span><span style="color:#E1E4E8"> { |x| x </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8"> }</span></span></code></pre>
-<p>我們可以把 block 包成 lambda 或者 proc 傳給 method 當作參數，要這樣做需要把它放在最後一個參數，而且前面要以 <code>&#x26;</code> 開頭</p>
+<p>我們可以把 block 包成 lambda 或者 proc 傳給 method 當作參數，要這樣做需要把它放在最後一個參數，而且前面要以 <code>&amp;</code> 開頭</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> math</span><span style="color:#E1E4E8">(a, b)</span></span>
 <span class="line"><span style="color:#F97583">  yield</span><span style="color:#E1E4E8">(a, b)</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
-<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> do_math</span><span style="color:#E1E4E8">(a, b, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">operation) </span><span style="color:#6A737D"># &#x26; 把 block 變成 procs</span></span>
-<span class="line"><span style="color:#B392F0">  math</span><span style="color:#E1E4E8">(a, b, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">operation)   </span><span style="color:#6A737D"># &#x26; 把 proc 變成 block</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> do_math</span><span style="color:#E1E4E8">(a, b, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">operation) </span><span style="color:#6A737D"># &amp; 把 block 變成 procs</span></span>
+<span class="line"><span style="color:#B392F0">  math</span><span style="color:#E1E4E8">(a, b, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">operation)   </span><span style="color:#6A737D"># &amp; 把 proc 變成 block</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"><span style="color:#B392F0">do_math</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">) { |x, y| x </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> y }</span></span></code></pre>
 <h2 id="proc-vs-lambda">proc vs lambda</h2>
 <p>如果去問 proc 跟 lambda 的 class 都會得到 proc</p>
 <p>但我們可以用 <code>lambda?</code> 這個 method 知道他是哪一種</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#FFAB70">inc</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> Proc</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span><span style="color:#E1E4E8"> { |x| x </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8"> }</span></span>
-<span class="line"><span style="color:#FFAB70">p</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> -></span><span style="color:#E1E4E8">(x) { x </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#FFAB70">p</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> -&gt;</span><span style="color:#E1E4E8">(x) { x </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8"> }</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">inc.</span><span style="color:#B392F0">class</span><span style="color:#6A737D"> # Proc</span></span>
 <span class="line"><span style="color:#79B8FF">p</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">class</span><span style="color:#6A737D">   # Proc</span></span>
@@ -576,7 +576,7 @@ ex.</p>
 </ul>
 <p>lambda 會從這個 lambda 中跳出來，但 proc 則是從定義 proc 的地方整個跳出來</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> a_method</span></span>
-<span class="line"><span style="color:#FFAB70">  p</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> -></span><span style="color:#E1E4E8">(x) { </span><span style="color:#F97583">return</span><span style="color:#E1E4E8"> x </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#FFAB70">  p</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> -&gt;</span><span style="color:#E1E4E8">(x) { </span><span style="color:#F97583">return</span><span style="color:#E1E4E8"> x </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8"> }</span></span>
 <span class="line"><span style="color:#FFAB70">  tmp</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> p</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">call</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#F97583">  return</span><span style="color:#79B8FF"> 10</span><span style="color:#F97583"> +</span><span style="color:#E1E4E8"> tmp</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
@@ -595,7 +595,7 @@ ex.</p>
 <span class="line"><span style="color:#FFAB70">  p</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> callable.</span><span style="color:#B392F0">call</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#FFAB70">  x</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 2</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
-<span class="line"><span style="color:#FFAB70">p</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> -></span><span style="color:#E1E4E8">(x) { </span><span style="color:#F97583">return</span><span style="color:#E1E4E8"> x </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#FFAB70">p</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> -&gt;</span><span style="color:#E1E4E8">(x) { </span><span style="color:#F97583">return</span><span style="color:#E1E4E8"> x </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8"> }</span></span>
 <span class="line"><span style="color:#B392F0">a_method</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">p</span><span style="color:#E1E4E8">) </span><span style="color:#6A737D"># 2</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#FFAB70">p2</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> proc</span><span style="color:#E1E4E8"> { |x| </span><span style="color:#F97583">return</span><span style="color:#E1E4E8"> x </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8"> }</span></span>
@@ -604,7 +604,7 @@ ex.</p>
 <ul>
 <li>參數數量</li>
 </ul>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#FFAB70">p1</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> -></span><span style="color:#E1E4E8">(x) { [</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, x] }</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#FFAB70">p1</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> -&gt;</span><span style="color:#E1E4E8">(x) { [</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, x] }</span></span>
 <span class="line"><span style="color:#FFAB70">p2</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> proc</span><span style="color:#E1E4E8"> { |x| [</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, x] }</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">p1.</span><span style="color:#B392F0">call</span><span style="color:#6A737D"> # ArgumentError</span></span>
@@ -624,13 +624,13 @@ ex.</p>
 <span class="line"><span style="color:#FFAB70">target_sales</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 100</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">event </span><span style="color:#9ECBFF">"monthly sales are higher than predict"</span><span style="color:#F97583"> do</span></span>
-<span class="line"><span style="color:#E1E4E8">  monthly_sales </span><span style="color:#F97583">></span><span style="color:#E1E4E8"> target_sales</span></span>
+<span class="line"><span style="color:#E1E4E8">  monthly_sales </span><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> target_sales</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"><span style="color:#E1E4E8">event </span><span style="color:#9ECBFF">"monthly sales are lower than predict"</span><span style="color:#F97583"> do</span></span>
-<span class="line"><span style="color:#E1E4E8">  monthly_sales </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> target_sales</span></span>
+<span class="line"><span style="color:#E1E4E8">  monthly_sales </span><span style="color:#F97583">&lt;</span><span style="color:#E1E4E8"> target_sales</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> ruby event.</span><span style="color:#B392F0">rb</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> ruby event.</span><span style="color:#B392F0">rb</span></span>
 <span class="line"><span style="color:#9ECBFF">"Alert: monthly sales are higher than predict"</span></span></code></pre>
 <p>今天如果需要一個 setup 方法，執行每次的 event 都要先經過 setup method 才行：</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#6A737D"># events.rb</span></span>
@@ -645,15 +645,15 @@ ex.</p>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">event </span><span style="color:#9ECBFF">"the sky is falling"</span><span style="color:#F97583"> do</span></span>
-<span class="line"><span style="color:#E1E4E8">  @sky_height </span><span style="color:#F97583">&#x3C;</span><span style="color:#79B8FF"> 300</span></span>
+<span class="line"><span style="color:#E1E4E8">  @sky_height </span><span style="color:#F97583">&lt;</span><span style="color:#79B8FF"> 300</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">event </span><span style="color:#9ECBFF">"it's getting closer"</span><span style="color:#F97583"> do</span></span>
-<span class="line"><span style="color:#E1E4E8">  @sky_height </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8"> @mountains_height</span></span>
+<span class="line"><span style="color:#E1E4E8">  @sky_height </span><span style="color:#F97583">&lt;</span><span style="color:#E1E4E8"> @mountains_height</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">event </span><span style="color:#9ECBFF">"too late"</span><span style="color:#F97583"> do</span></span>
-<span class="line"><span style="color:#E1E4E8">  @sky_height </span><span style="color:#F97583">&#x3C;</span><span style="color:#79B8FF"> 0</span></span>
+<span class="line"><span style="color:#E1E4E8">  @sky_height </span><span style="color:#F97583">&lt;</span><span style="color:#79B8FF"> 0</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A737D"># 預期的結果</span></span>
@@ -667,12 +667,12 @@ ex.</p>
 <span class="line"><span style="color:#9ECBFF">'setting up mountains'</span></span></code></pre>
 <p>這樣的話要怎麼設計呢？</p>
 <p>首先因為 setup 裡面的東西一定要晚一點才執行，所以要先把他存起來，event 也是差不多意思</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> setup</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block)</span></span>
-<span class="line"><span style="color:#E1E4E8">  @steups </span><span style="color:#F97583">&#x3C;&#x3C;</span><span style="color:#E1E4E8"> block</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> setup</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block)</span></span>
+<span class="line"><span style="color:#E1E4E8">  @steups </span><span style="color:#F97583">&lt;&lt;</span><span style="color:#E1E4E8"> block</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> event</span><span style="color:#E1E4E8">(description, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block)</span></span>
-<span class="line"><span style="color:#E1E4E8">  @events </span><span style="color:#F97583">&#x3C;&#x3C;</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">description:</span><span style="color:#E1E4E8"> description, </span><span style="color:#79B8FF">condition:</span><span style="color:#E1E4E8"> block }</span></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> event</span><span style="color:#E1E4E8">(description, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block)</span></span>
+<span class="line"><span style="color:#E1E4E8">  @events </span><span style="color:#F97583">&lt;&lt;</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">description:</span><span style="color:#E1E4E8"> description, </span><span style="color:#79B8FF">condition:</span><span style="color:#E1E4E8"> block }</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#79B8FF">load</span><span style="color:#9ECBFF"> 'events.rb'</span></span>
@@ -690,18 +690,18 @@ ex.</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#79B8FF">lambda</span><span style="color:#E1E4E8"> {</span></span>
 <span class="line"><span style="color:#FFAB70">  setups</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> []</span></span>
 <span class="line"><span style="color:#FFAB70">  events</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> []</span></span>
-<span class="line"><span style="color:#79B8FF">  Kernal</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">send</span><span style="color:#79B8FF"> :define_method</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:setup</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |</span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block|</span></span>
-<span class="line"><span style="color:#E1E4E8">    setups </span><span style="color:#F97583">&#x3C;&#x3C;</span><span style="color:#E1E4E8"> block</span></span>
+<span class="line"><span style="color:#79B8FF">  Kernal</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">send</span><span style="color:#79B8FF"> :define_method</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:setup</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |</span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block|</span></span>
+<span class="line"><span style="color:#E1E4E8">    setups </span><span style="color:#F97583">&lt;&lt;</span><span style="color:#E1E4E8"> block</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
-<span class="line"><span style="color:#79B8FF">  Kernal</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">send</span><span style="color:#79B8FF"> :define_method</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:events</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |</span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block|</span></span>
-<span class="line"><span style="color:#E1E4E8">    events </span><span style="color:#F97583">&#x3C;&#x3C;</span><span style="color:#E1E4E8"> block</span></span>
+<span class="line"><span style="color:#79B8FF">  Kernal</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">send</span><span style="color:#79B8FF"> :define_method</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:events</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |</span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block|</span></span>
+<span class="line"><span style="color:#E1E4E8">    events </span><span style="color:#F97583">&lt;&lt;</span><span style="color:#E1E4E8"> block</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
-<span class="line"><span style="color:#79B8FF">  Kernal</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">send</span><span style="color:#79B8FF"> :define_method</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:each_setup</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |</span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block|</span></span>
+<span class="line"><span style="color:#79B8FF">  Kernal</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">send</span><span style="color:#79B8FF"> :define_method</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:each_setup</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |</span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block|</span></span>
 <span class="line"><span style="color:#E1E4E8">    setups.</span><span style="color:#B392F0">each</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |setup|</span></span>
 <span class="line"><span style="color:#E1E4E8">      block.</span><span style="color:#B392F0">call</span><span style="color:#E1E4E8"> setup</span></span>
 <span class="line"><span style="color:#F97583">    end</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
-<span class="line"><span style="color:#79B8FF">  Kernal</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">send</span><span style="color:#79B8FF"> :define_method</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:each_event</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |</span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block|</span></span>
+<span class="line"><span style="color:#79B8FF">  Kernal</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">send</span><span style="color:#79B8FF"> :define_method</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:each_event</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |</span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block|</span></span>
 <span class="line"><span style="color:#E1E4E8">    events.</span><span style="color:#B392F0">each</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |event|</span></span>
 <span class="line"><span style="color:#E1E4E8">      block.</span><span style="color:#B392F0">call</span><span style="color:#E1E4E8"> event</span></span>
 <span class="line"><span style="color:#F97583">    end</span></span>
@@ -727,9 +727,9 @@ ex.</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#E1E4E8">each_event </span><span style="color:#F97583">do</span><span style="color:#E1E4E8"> |event|</span></span>
 <span class="line"><span style="color:#FFAB70">  env</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> Object</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span></span>
 <span class="line"><span style="color:#E1E4E8">  each_setup </span><span style="color:#F97583">do</span><span style="color:#E1E4E8"> |setup|</span></span>
-<span class="line"><span style="color:#E1E4E8">    env.</span><span style="color:#B392F0">instance_eval</span><span style="color:#F97583"> &#x26;</span><span style="color:#E1E4E8">setup</span></span>
+<span class="line"><span style="color:#E1E4E8">    env.</span><span style="color:#B392F0">instance_eval</span><span style="color:#F97583"> &amp;</span><span style="color:#E1E4E8">setup</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
-<span class="line"><span style="color:#79B8FF">  puts</span><span style="color:#9ECBFF"> "ALERT: </span><span style="color:#9ECBFF">#{event[</span><span style="color:#79B8FF">:desccription</span><span style="color:#9ECBFF">]}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> env.</span><span style="color:#B392F0">instance_eval</span><span style="color:#F97583"> &#x26;</span><span style="color:#E1E4E8">(event[</span><span style="color:#79B8FF">:condition</span><span style="color:#E1E4E8">])</span></span>
+<span class="line"><span style="color:#79B8FF">  puts</span><span style="color:#9ECBFF"> "ALERT: </span><span style="color:#9ECBFF">#{event[</span><span style="color:#79B8FF">:desccription</span><span style="color:#9ECBFF">]}</span><span style="color:#9ECBFF">"</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> env.</span><span style="color:#B392F0">instance_eval</span><span style="color:#F97583"> &amp;</span><span style="color:#E1E4E8">(event[</span><span style="color:#79B8FF">:condition</span><span style="color:#E1E4E8">])</span></span>
 <span class="line"><span style="color:#F97583">end</span></span></code></pre>
 <hr>
 <h1 id="ch4-class-definition">Ch4 Class definition</h1>
@@ -757,20 +757,20 @@ ex.</p>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> D</span><span style="color:#E1E4E8"> &#x3C; </span><span style="color:#B392F0">C</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> D</span><span style="color:#E1E4E8"> &lt; </span><span style="color:#B392F0">C</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> obj </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> D</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> D</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> obj </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> D</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> D</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#E1E4E8">[]</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> C</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> C</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#E1E4E8">[</span><span style="color:#79B8FF">:m1</span><span style="color:#E1E4E8">]</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">m1</span></span>
-<span class="line"><span style="color:#6A737D">#&#x3C;D:0x00007fcffed46f68></span></span>
-<span class="line"><span style="color:#E1E4E8"> => </span><span style="color:#79B8FF">:m2</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> D</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">m1</span></span>
+<span class="line"><span style="color:#6A737D">#&lt;D:0x00007fcffed46f68&gt;</span></span>
+<span class="line"><span style="color:#E1E4E8"> =&gt; </span><span style="color:#79B8FF">:m2</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> D</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#E1E4E8">[]</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> C</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> C</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#E1E4E8">[</span><span style="color:#79B8FF">:m1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:m2</span><span style="color:#E1E4E8">]</span></span></code></pre>
 <p>可以看到 current class 是跟著 code 跑的，就算我們是用 D 的 object 去 call m1 method，m2 還是定義在 C 身上</p>
 <p>之前提到可以用 class 去做 open class，但當我們連 class 的名字都還不知道的時候，我們可以用 <code>class_eval</code> 來做 open class</p>
@@ -811,15 +811,15 @@ ex.</p>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#79B8FF">MyClass</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">singleton_methods</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> [</span><span style="color:#79B8FF">:method1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:try_convert</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:[]</span><span style="color:#E1E4E8">]</span></span></code></pre>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> [</span><span style="color:#79B8FF">:method1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:try_convert</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:[]</span><span style="color:#E1E4E8">]</span></span></code></pre>
 <h2 id="class-macro">Class macro</h2>
 <p>有一類方法，他們看起來像關鍵字，但實際上只是 method，他們叫做 class macro，像是 <code>attr_reader</code> 就是一個例子</p>
 <p>我們可以做出自己的 class macro:</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> Book</span></span>
 <span class="line"><span style="color:#F97583">  def</span><span style="color:#B392F0"> self.deprecate</span><span style="color:#E1E4E8">(old_method, new_method)</span></span>
-<span class="line"><span style="color:#B392F0">    define_method</span><span style="color:#E1E4E8">(old_method) </span><span style="color:#F97583">do</span><span style="color:#E1E4E8"> |</span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block|</span></span>
+<span class="line"><span style="color:#B392F0">    define_method</span><span style="color:#E1E4E8">(old_method) </span><span style="color:#F97583">do</span><span style="color:#E1E4E8"> |</span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block|</span></span>
 <span class="line"><span style="color:#79B8FF">      warn</span><span style="color:#9ECBFF"> "Warning: </span><span style="color:#9ECBFF">#{old_method}</span><span style="color:#9ECBFF"> is deprecated. Use </span><span style="color:#9ECBFF">#{mew_method}</span><span style="color:#9ECBFF">"</span></span>
-<span class="line"><span style="color:#B392F0">      send</span><span style="color:#E1E4E8">(new_method, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">blocks)</span></span>
+<span class="line"><span style="color:#B392F0">      send</span><span style="color:#E1E4E8">(new_method, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">blocks)</span></span>
 <span class="line"><span style="color:#F97583">    end</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"></span>
@@ -843,32 +843,32 @@ ex.</p>
 <span class="line"><span style="color:#9ECBFF">  'sing_method'</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">singleton_class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">singleton_class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#E1E4E8">[</span><span style="color:#79B8FF">:sing_method</span><span style="color:#E1E4E8">]</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">instance_methods</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#E1E4E8">[</span><span style="color:#79B8FF">:method1</span><span style="color:#E1E4E8">]</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">singleton_class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> obj.</span><span style="color:#B392F0">singleton_class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
 <span class="line"><span style="color:#79B8FF">MyClass</span></span></code></pre>
 <p>從上面可以看到 singleton class 會繼承 obj 原本的 class</p>
 <p>另外要看一下 class 這邊的 singleton class</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> C</span></span>
-<span class="line"><span style="color:#F97583">  class</span><span style="color:#E1E4E8"> &#x3C;&#x3C; </span><span style="color:#79B8FF">self</span></span>
+<span class="line"><span style="color:#F97583">  class</span><span style="color:#E1E4E8"> &lt;&lt; </span><span style="color:#79B8FF">self</span></span>
 <span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> a_class_method</span></span>
 <span class="line"><span style="color:#9ECBFF">      'C class_method'</span></span>
 <span class="line"><span style="color:#F97583">    end</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
-<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> D</span><span style="color:#E1E4E8"> &#x3C; </span><span style="color:#B392F0">C</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> D</span><span style="color:#E1E4E8"> &lt; </span><span style="color:#B392F0">C</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> C</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">singleton_class</span></span>
-<span class="line"><span style="color:#6A737D">#&#x3C;Class:C></span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> D</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">singleton_class</span></span>
-<span class="line"><span style="color:#6A737D">#&#x3C;Class:D></span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> D</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">singleton_class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
-<span class="line"><span style="color:#6A737D">#&#x3C;Class:C></span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> C</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">singleton_class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
-<span class="line"><span style="color:#6A737D">#&#x3C;Class:Object></span></span>
-<span class="line"><span style="color:#F97583">></span><span style="color:#79B8FF"> BasicObject</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">singleton_class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> C</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">singleton_class</span></span>
+<span class="line"><span style="color:#6A737D">#&lt;Class:C&gt;</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> D</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">singleton_class</span></span>
+<span class="line"><span style="color:#6A737D">#&lt;Class:D&gt;</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> D</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">singleton_class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
+<span class="line"><span style="color:#6A737D">#&lt;Class:C&gt;</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> C</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">singleton_class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
+<span class="line"><span style="color:#6A737D">#&lt;Class:Object&gt;</span></span>
+<span class="line"><span style="color:#F97583">&gt;</span><span style="color:#79B8FF"> BasicObject</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">singleton_class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">superclass</span></span>
 <span class="line"><span style="color:#6A737D"># Class</span></span></code></pre>
 <p>從上面的兩個例子可以歸納出：一個 object 的 singleton_class 的 superclass 是這個 object 的 class，一個 class 的 singleton_class 的 superclass 是這個 class 的 superclass 的 singleton class</p>
 <p>所以修正過後的 ancestors chain 應該要像是這樣：
@@ -902,7 +902,7 @@ ex.</p>
 <p>但這樣會讓所有Class 身上都有 b 這個屬性</p>
 <p>如果希望只加在 MyClass 身上，應該放在他自己的 singleton class 身上</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> Class</span></span>
-<span class="line"><span style="color:#F97583">  class</span><span style="color:#E1E4E8"> &#x3C;&#x3C; </span><span style="color:#79B8FF">self</span></span>
+<span class="line"><span style="color:#F97583">  class</span><span style="color:#E1E4E8"> &lt;&lt; </span><span style="color:#79B8FF">self</span></span>
 <span class="line"><span style="color:#F97583">    attr_accessor</span><span style="color:#79B8FF"> :c</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
@@ -924,14 +924,14 @@ ex.</p>
 <p>而 include 拿到的是裡面的 instance method，不是 class method</p>
 <p>正確的做法是在 module 裡面同樣使用 instance method，但在 class 那邊以 singleton class 來 include</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> MyClass</span></span>
-<span class="line"><span style="color:#F97583">  class</span><span style="color:#E1E4E8"> &#x3C;&#x3C; </span><span style="color:#79B8FF">self</span></span>
+<span class="line"><span style="color:#F97583">  class</span><span style="color:#E1E4E8"> &lt;&lt; </span><span style="color:#79B8FF">self</span></span>
 <span class="line"><span style="color:#F97583">    include</span><span style="color:#79B8FF"> MyModule</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"><span style="color:#79B8FF">MyClass</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">my_method</span><span style="color:#6A737D"> # hello</span></span></code></pre>
 <p>其實我們連一個普通的 object 也是可以去 include module 使用裡面的方法</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#FFAB70">obj</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> Object</span><span style="color:#E1E4E8">.</span><span style="color:#F97583">new</span></span>
-<span class="line"><span style="color:#F97583">class</span><span style="color:#E1E4E8"> &#x3C;&#x3C; obj</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#E1E4E8"> &lt;&lt; obj</span></span>
 <span class="line"><span style="color:#F97583">  include</span><span style="color:#79B8FF"> MyModule</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"><span style="color:#E1E4E8">obj.</span><span style="color:#B392F0">my_method</span><span style="color:#6A737D"> # hello</span></span></code></pre>
@@ -952,7 +952,7 @@ ex.</p>
 <span class="line"><span style="color:#F97583">  alias_method</span><span style="color:#79B8FF"> :require_without_record</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">:require</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#F97583">  def</span><span style="color:#B392F0"> require</span><span style="color:#E1E4E8">(file)</span></span>
-<span class="line"><span style="color:#E1E4E8">    $requires </span><span style="color:#F97583">&#x3C;&#x3C;</span><span style="color:#E1E4E8"> file </span><span style="color:#F97583">if</span><span style="color:#79B8FF"> caller</span><span style="color:#E1E4E8">[</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">=~</span><span style="color:#DBEDFF"> /rake2thor:/</span></span>
+<span class="line"><span style="color:#E1E4E8">    $requires </span><span style="color:#F97583">&lt;&lt;</span><span style="color:#E1E4E8"> file </span><span style="color:#F97583">if</span><span style="color:#79B8FF"> caller</span><span style="color:#E1E4E8">[</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">=~</span><span style="color:#DBEDFF"> /rake2thor:/</span></span>
 <span class="line"><span style="color:#E1E4E8">    require_without_record file</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span></code></pre>
@@ -962,7 +962,7 @@ ex.</p>
 <p>使用 prepend 的話，因為 ancestors chain 會在原本的 class 下面，所以使用 super 就可以 call 原本的 method</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">module</span><span style="color:#B392F0"> ExplicitString</span></span>
 <span class="line"><span style="color:#F97583">  def</span><span style="color:#B392F0"> length</span></span>
-<span class="line"><span style="color:#F97583">    super</span><span style="color:#F97583"> ></span><span style="color:#79B8FF"> 5</span><span style="color:#F97583"> ?</span><span style="color:#9ECBFF"> 'long'</span><span style="color:#E1E4E8"> : </span><span style="color:#9ECBFF">'short'</span></span>
+<span class="line"><span style="color:#F97583">    super</span><span style="color:#F97583"> &gt;</span><span style="color:#79B8FF"> 5</span><span style="color:#F97583"> ?</span><span style="color:#9ECBFF"> 'long'</span><span style="color:#E1E4E8"> : </span><span style="color:#9ECBFF">'short'</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"><span style="color:#79B8FF">String</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">class_eval</span><span style="color:#F97583"> do</span></span>
@@ -977,7 +977,7 @@ ex.</p>
 <p>eval 這個方法不像 <code>instance_eval</code> 跟 <code>class_eval</code> 後面可以使用 block 來執行，他會吃一段包含 ruby code 的 string，直接執行 string 的內容，這段 string 可以稱作 string of code</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#FFAB70">array</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> [</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">20</span><span style="color:#E1E4E8">]</span></span>
 <span class="line"><span style="color:#FFAB70">element</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 30</span></span>
-<span class="line"><span style="color:#79B8FF">eval</span><span style="color:#9ECBFF"> "array &#x3C;&#x3C; element"</span><span style="color:#6A737D"> # [10, 20, 30]</span></span></code></pre>
+<span class="line"><span style="color:#79B8FF">eval</span><span style="color:#9ECBFF"> "array &lt;&lt; element"</span><span style="color:#6A737D"> # [10, 20, 30]</span></span></code></pre>
 <p>eval 可以配合 binding object使用，binding object 可以視為比 block 更為乾淨的 closure，他只包含 scope 而不包含 code 內容</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> MyClass</span></span>
 <span class="line"><span style="color:#F97583">  def</span><span style="color:#B392F0"> my_method</span></span>
@@ -1016,7 +1016,7 @@ ex.</p>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span></code></pre>
 <p><code>new_toplevel</code> 是 TOPLEVEL_BINDING 的一份 copy</p>
-<p><code>@src</code> 就是 ERB template 中的一段 code 內容 ex. <code>&#x3C;% code %></code></p>
+<p><code>@src</code> 就是 ERB template 中的一段 code 內容 ex. <code>&lt;% code %&gt;</code></p>
 <p>這段 code 的意思是，如果有設定的 safe level(<code>@safe_level</code>)，那就會用 proc 開一個 sandbox 環境去執行，其中那個新的 safe level 只在 proc 裡面有用，如果沒有設定 safe level 就會直接執行 code 內容</p>
 <h2 id="hook-methods">Hook methods</h2>
 <p>hook methods 可以用來抓取某個事件，在他發生的時候做事情，像是下面這個例子</p>
@@ -1025,7 +1025,7 @@ ex.</p>
 <span class="line"><span style="color:#79B8FF">    puts</span><span style="color:#9ECBFF"> "</span><span style="color:#9ECBFF">#{</span><span style="color:#79B8FF">self</span><span style="color:#9ECBFF">}</span><span style="color:#9ECBFF"> was inherited by </span><span style="color:#9ECBFF">#{subclass}</span><span style="color:#9ECBFF">"</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
-<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> MyString</span><span style="color:#E1E4E8"> &#x3C; </span><span style="color:#B392F0">String</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> MyString</span><span style="color:#E1E4E8"> &lt; </span><span style="color:#B392F0">String</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"><span style="color:#6A737D"># String was inherited by MyString</span></span></code></pre>
 <p>類似的還有 <code>included</code> / <code>prepended</code> / <code>method_added</code> 等方法</p>
@@ -1073,7 +1073,7 @@ ex.</p>
 <span class="line"><span style="color:#F97583">  include</span><span style="color:#79B8FF"> CheckedAttributes</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">  attr_checked </span><span style="color:#79B8FF">:age</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |v|</span></span>
-<span class="line"><span style="color:#E1E4E8">    v </span><span style="color:#F97583">>=</span><span style="color:#79B8FF"> 18</span></span>
+<span class="line"><span style="color:#E1E4E8">    v </span><span style="color:#F97583">&gt;=</span><span style="color:#79B8FF"> 18</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
@@ -1128,12 +1128,12 @@ ex.</p>
 <span class="line"><span style="color:#F97583">  include</span><span style="color:#79B8FF"> CheckedAttributes</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">  attr_checked </span><span style="color:#79B8FF">:age</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |v|</span></span>
-<span class="line"><span style="color:#E1E4E8">    v </span><span style="color:#F97583">>=</span><span style="color:#79B8FF"> 18</span></span>
+<span class="line"><span style="color:#E1E4E8">    v </span><span style="color:#F97583">&gt;=</span><span style="color:#79B8FF"> 18</span></span>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">m.</span><span style="color:#B392F0">age</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 17</span><span style="color:#6A737D"> # Error</span></span></code></pre>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> add_checked_attribute</span><span style="color:#E1E4E8">(klass, attribute, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block)</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> add_checked_attribute</span><span style="color:#E1E4E8">(klass, attribute, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block)</span></span>
 <span class="line"><span style="color:#E1E4E8">  klass.</span><span style="color:#B392F0">class_eval</span><span style="color:#F97583"> do</span></span>
 <span class="line"><span style="color:#E1E4E8">    define_method </span><span style="color:#9ECBFF">"</span><span style="color:#9ECBFF">#{attribute}</span><span style="color:#9ECBFF">="</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |value|</span></span>
 <span class="line"><span style="color:#F97583">      raise</span><span style="color:#9ECBFF"> 'Invalid attribute'</span><span style="color:#F97583"> unless</span><span style="color:#E1E4E8"> block.</span><span style="color:#B392F0">call</span><span style="color:#E1E4E8">(value)</span></span>
@@ -1150,7 +1150,7 @@ ex.</p>
 <p>因為要讓所有 class 都可以使用這個 class_method，所以是所有 class 的 singleton_method，所有 class 的 singleton_method 最後會找到 Class 身上的 instance_method</p>
 <p>然後因為 Class 的 superclass 是 Module，我們其實也可以定義在 Module 身上</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> Class</span></span>
-<span class="line"><span style="color:#F97583">  def</span><span style="color:#B392F0"> checked_attribute</span><span style="color:#E1E4E8">(attribute, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block)</span></span>
+<span class="line"><span style="color:#F97583">  def</span><span style="color:#B392F0"> checked_attribute</span><span style="color:#E1E4E8">(attribute, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block)</span></span>
 <span class="line"><span style="color:#E1E4E8">    define_method </span><span style="color:#9ECBFF">"</span><span style="color:#9ECBFF">#{attribute}</span><span style="color:#9ECBFF">="</span><span style="color:#F97583"> do</span><span style="color:#E1E4E8"> |value|</span></span>
 <span class="line"><span style="color:#F97583">      raise</span><span style="color:#9ECBFF"> 'Invalid attribute'</span><span style="color:#F97583"> unless</span><span style="color:#E1E4E8"> block.</span><span style="color:#B392F0">call</span><span style="color:#E1E4E8">(value)</span></span>
 <span class="line"><span style="color:#B392F0">      instance_variable_set</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"@</span><span style="color:#9ECBFF">#{attribute}</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">, value)</span></span>
@@ -1182,7 +1182,7 @@ ex.</p>
 <hr>
 <h1 id="ch6-rails-source-code">Ch6 Rails source code</h1>
 <p>在 Rails 裡面用到非常多不同的 gem，我們要看這個 gem 的 source code 可以這樣去把他下載下來</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">></span><span style="color:#E1E4E8"> gem unpack activerecord -v</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">4.1.0</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F97583">&gt;</span><span style="color:#E1E4E8"> gem unpack activerecord -v</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">4.1.0</span></span></code></pre>
 <h2 id="concern-module">Concern module</h2>
 <p>要了解 concern 這個 module 最好知道為什麼會有這個 module</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">module</span><span style="color:#B392F0"> ActiveRecord</span></span>
@@ -1296,10 +1296,10 @@ ex.</p>
 <span class="line"></span>
 <span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> append_features</span><span style="color:#E1E4E8">(base)</span></span>
 <span class="line"><span style="color:#F97583">      if</span><span style="color:#E1E4E8"> base.</span><span style="color:#B392F0">instance_variable_defined?</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">:@_dependencies</span><span style="color:#E1E4E8">)</span></span>
-<span class="line"><span style="color:#E1E4E8">         base.</span><span style="color:#B392F0">instance_variable_get</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">:@_dependencies</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">&#x3C;&#x3C;</span><span style="color:#79B8FF"> self</span></span>
+<span class="line"><span style="color:#E1E4E8">         base.</span><span style="color:#B392F0">instance_variable_get</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">:@_dependencies</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">&lt;&lt;</span><span style="color:#79B8FF"> self</span></span>
 <span class="line"><span style="color:#F97583">         return</span><span style="color:#79B8FF"> false</span></span>
 <span class="line"><span style="color:#F97583">      else</span></span>
-<span class="line"><span style="color:#F97583">        return</span><span style="color:#79B8FF"> false</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> base </span><span style="color:#F97583">&#x3C;</span><span style="color:#79B8FF"> self</span></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#79B8FF"> false</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> base </span><span style="color:#F97583">&lt;</span><span style="color:#79B8FF"> self</span></span>
 <span class="line"><span style="color:#E1E4E8">        @_dependencies.</span><span style="color:#B392F0">each</span><span style="color:#E1E4E8"> { |dep| base.</span><span style="color:#B392F0">send</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">:include</span><span style="color:#E1E4E8">, dep) }</span></span>
 <span class="line"><span style="color:#F97583">        super</span></span>
 <span class="line"><span style="color:#E1E4E8">        base.</span><span style="color:#F97583">extend</span><span style="color:#B392F0"> const_get</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">:ClassMethods</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">if</span><span style="color:#B392F0"> const_defined?</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">:ClassMethods</span><span style="color:#E1E4E8">)</span></span>
@@ -1462,7 +1462,7 @@ ex.</p>
 <span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> method_missing</span><span style="color:#E1E4E8">(method_id, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">arguments)</span></span>
 <span class="line"><span style="color:#FFAB70">      method_name</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> method_id.</span><span style="color:#B392F0">id2name</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#F97583">      if</span><span style="color:#FFAB70"> method_name</span><span style="color:#E1E4E8"> =~ read_method? </span><span style="color:#F97583">&#x26;&#x26;</span><span style="color:#E1E4E8"> @@attributes.</span><span style="color:#B392F0">include?</span><span style="color:#E1E4E8">($1)</span></span>
+<span class="line"><span style="color:#F97583">      if</span><span style="color:#FFAB70"> method_name</span><span style="color:#E1E4E8"> =~ read_method? </span><span style="color:#F97583">&amp;&amp;</span><span style="color:#E1E4E8"> @@attributes.</span><span style="color:#B392F0">include?</span><span style="color:#E1E4E8">($1)</span></span>
 <span class="line"><span style="color:#F97583">        return</span><span style="color:#B392F0"> read_attribute</span><span style="color:#E1E4E8">($1)</span></span>
 <span class="line"><span style="color:#F97583">      elsif</span><span style="color:#FFAB70"> method_name</span><span style="color:#E1E4E8"> =~ write_method?</span></span>
 <span class="line"><span style="color:#B392F0">        write_attribute</span><span style="color:#E1E4E8">($1, arguments[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">])</span></span>
@@ -1481,14 +1481,14 @@ ex.</p>
 <p>在 Rails2 裡面，結合了 method_missing 跟動態定義方法的機制</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ruby"><code><span class="line"><span style="color:#F97583">module</span><span style="color:#B392F0"> ActiveRecord</span></span>
 <span class="line"><span style="color:#F97583">  module</span><span style="color:#B392F0"> AttributeMethods</span></span>
-<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> method_missing</span><span style="color:#E1E4E8">(method_id, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block)</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> method_missing</span><span style="color:#E1E4E8">(method_id, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block)</span></span>
 <span class="line"><span style="color:#FFAB70">      method_name</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> method_id.</span><span style="color:#B392F0">to_s</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A737D">      #...</span></span>
 <span class="line"><span style="color:#F97583">      if</span><span style="color:#F97583"> !</span><span style="color:#79B8FF">self</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">generated_methods?</span></span>
 <span class="line"><span style="color:#79B8FF">        self</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">define_attribute_methods</span></span>
 <span class="line"><span style="color:#F97583">        if</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">class</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">generated_methods</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">include?</span><span style="color:#E1E4E8">(method_name)</span></span>
-<span class="line"><span style="color:#F97583">          return</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">send</span><span style="color:#E1E4E8">(method_id, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8">block)</span></span>
+<span class="line"><span style="color:#F97583">          return</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">send</span><span style="color:#E1E4E8">(method_id, </span><span style="color:#F97583">*</span><span style="color:#E1E4E8">args, </span><span style="color:#F97583">&amp;</span><span style="color:#E1E4E8">block)</span></span>
 <span class="line"><span style="color:#F97583">        end</span></span>
 <span class="line"><span style="color:#F97583">      end</span></span>
 <span class="line"><span style="color:#6A737D">      #...</span></span>
@@ -1537,8 +1537,5 @@ ex.</p>
 <span class="line"><span style="color:#F97583">  end</span></span>
 <span class="line"><span style="color:#F97583">end</span></span></code></pre>
 <p>之後再 Rails3 Rails4 更把這部分做得更加複雜了，主要是針對效率上的改善</p>
-<p>從上面的例子可以看到，Rails 的開發過程是漸進式的，畢竟要一次想到完美的解決方案是極為困難的</p>  </div> </article> <aside class="hidden lg:block"> <nav class="sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto" aria-label="Contents"> <h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-400">
-Contents
-</h2> <ul class="mt-4 space-y-2 text-sm"> <li class> <a href="#ch1-object-model" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">1. </span> Ch1 Object model </a> </li><li class="pl-4"> <a href="#open-class" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Open class </a> </li><li class="pl-4"> <a href="#constants" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Constants </a> </li><li class="pl-4"> <a href="#ancestors-chain--method-lookup" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Ancestors chain / method lookup </a> </li><li class="pl-4"> <a href="#kernal-module" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Kernal module </a> </li><li class="pl-4"> <a href="#self" class="block leading-snug text-neutral-600 hover:text-neutral-900">  self </a> </li><li class="pl-4"> <a href="#refine" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Refine </a> </li><li class> <a href="#ch2-method" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">2. </span> Ch2 Method </a> </li><li class="pl-4"> <a href="#send--dynamic-dispatch" class="block leading-snug text-neutral-600 hover:text-neutral-900">  send / Dynamic Dispatch </a> </li><li class="pl-4"> <a href="#define_method--dynamic-method" class="block leading-snug text-neutral-600 hover:text-neutral-900">  define_method / Dynamic Method </a> </li><li class="pl-4"> <a href="#method_missing--ghost-method--dynamic-proxy" class="block leading-snug text-neutral-600 hover:text-neutral-900">  method_missing / Ghost Method / Dynamic Proxy </a> </li><li class="pl-4"> <a href="#blank-slates" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Blank Slates </a> </li><li class> <a href="#ch3-blocks" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">3. </span> Ch3 Blocks </a> </li><li class="pl-4"> <a href="#blocks-are-closure" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Blocks are closure </a> </li><li class="pl-4"> <a href="#scope" class="block leading-snug text-neutral-600 hover:text-neutral-900">  scope </a> </li><li class="pl-4"> <a href="#instance_eval" class="block leading-snug text-neutral-600 hover:text-neutral-900">  instance_eval </a> </li><li class="pl-4"> <a href="#callable-object" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Callable Object </a> </li><li class="pl-4"> <a href="#proc-vs-lambda" class="block leading-snug text-neutral-600 hover:text-neutral-900">  proc vs lambda </a> </li><li class="pl-4"> <a href="#dsl" class="block leading-snug text-neutral-600 hover:text-neutral-900">  DSL </a> </li><li class> <a href="#ch4-class-definition" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">4. </span> Ch4 Class definition </a> </li><li class="pl-4"> <a href="#current-class" class="block leading-snug text-neutral-600 hover:text-neutral-900">  current class </a> </li><li class="pl-4"> <a href="#動態定義-class" class="block leading-snug text-neutral-600 hover:text-neutral-900">  動態定義 class </a> </li><li class="pl-4"> <a href="#singleton-method" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Singleton method </a> </li><li class="pl-4"> <a href="#class-macro" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Class macro </a> </li><li class="pl-4"> <a href="#把-singleton-class-加到-ancestors-chain" class="block leading-snug text-neutral-600 hover:text-neutral-900">  把 singleton class 加到 ancestors chain </a> </li><li class="pl-4"> <a href="#instance_eval-1" class="block leading-snug text-neutral-600 hover:text-neutral-900">  instance_eval </a> </li><li class="pl-4"> <a href="#singleton-method-應用" class="block leading-snug text-neutral-600 hover:text-neutral-900">  singleton method 應用 </a> </li><li class="pl-4"> <a href="#define-class-in-module" class="block leading-snug text-neutral-600 hover:text-neutral-900">  define class in module </a> </li><li class="pl-4"> <a href="#around-alias" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Around alias </a> </li><li class="pl-4"> <a href="#prepend" class="block leading-snug text-neutral-600 hover:text-neutral-900">  prepend </a> </li><li class> <a href="#ch5-code-that-writes-code" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">5. </span> ch5 Code That Writes code </a> </li><li class="pl-4"> <a href="#eval" class="block leading-snug text-neutral-600 hover:text-neutral-900">  eval </a> </li><li class="pl-4"> <a href="#hook-methods" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Hook methods </a> </li><li class="pl-4"> <a href="#實作" class="block leading-snug text-neutral-600 hover:text-neutral-900">  實作 </a> </li><li class> <a href="#ch6-rails-source-code" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">6. </span> Ch6 Rails source code </a> </li><li class="pl-4"> <a href="#concern-module" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Concern module </a> </li><li class="pl-4"> <a href="#alias_method_chain" class="block leading-snug text-neutral-600 hover:text-neutral-900">  alias_method_chain </a> </li><li class="pl-4"> <a href="#evolution-of-attribute-methods" class="block leading-snug text-neutral-600 hover:text-neutral-900">  Evolution of Attribute Methods </a> </li> </ul> </nav> </aside> </div>  </main> <footer class="border-t border-neutral-200 mt-20"> <div class="mx-auto max-w-3xl px-6 py-8 text-sm text-neutral-500">
-© 2026 Anthony Chao
-</div> </footer> </body></html>
+<p>從上面的例子可以看到，Rails 的開發過程是漸進式的，畢竟要一次想到完美的解決方案是極為困難的</p>
+</div></article><aside class="hidden lg:block"><nav class="sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto" aria-label="Contents"><h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-400">Contents</h2><ul class="mt-4 space-y-2 text-sm"><li class><a href="#ch1-object-model" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">1. </span>Ch1 Object model</a></li><li class="pl-4"><a href="#open-class" class="block leading-snug text-neutral-600 hover:text-neutral-900">Open class</a></li><li class="pl-4"><a href="#constants" class="block leading-snug text-neutral-600 hover:text-neutral-900">Constants</a></li><li class="pl-4"><a href="#ancestors-chain--method-lookup" class="block leading-snug text-neutral-600 hover:text-neutral-900">Ancestors chain / method lookup</a></li><li class="pl-4"><a href="#kernal-module" class="block leading-snug text-neutral-600 hover:text-neutral-900">Kernal module</a></li><li class="pl-4"><a href="#self" class="block leading-snug text-neutral-600 hover:text-neutral-900">self</a></li><li class="pl-4"><a href="#refine" class="block leading-snug text-neutral-600 hover:text-neutral-900">Refine</a></li><li class><a href="#ch2-method" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">2. </span>Ch2 Method</a></li><li class="pl-4"><a href="#send--dynamic-dispatch" class="block leading-snug text-neutral-600 hover:text-neutral-900">send / Dynamic Dispatch</a></li><li class="pl-4"><a href="#define_method--dynamic-method" class="block leading-snug text-neutral-600 hover:text-neutral-900">define_method / Dynamic Method</a></li><li class="pl-4"><a href="#method_missing--ghost-method--dynamic-proxy" class="block leading-snug text-neutral-600 hover:text-neutral-900">method_missing / Ghost Method / Dynamic Proxy</a></li><li class="pl-4"><a href="#blank-slates" class="block leading-snug text-neutral-600 hover:text-neutral-900">Blank Slates</a></li><li class><a href="#ch3-blocks" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">3. </span>Ch3 Blocks</a></li><li class="pl-4"><a href="#blocks-are-closure" class="block leading-snug text-neutral-600 hover:text-neutral-900">Blocks are closure</a></li><li class="pl-4"><a href="#scope" class="block leading-snug text-neutral-600 hover:text-neutral-900">scope</a></li><li class="pl-4"><a href="#instance_eval" class="block leading-snug text-neutral-600 hover:text-neutral-900">instance_eval</a></li><li class="pl-4"><a href="#callable-object" class="block leading-snug text-neutral-600 hover:text-neutral-900">Callable Object</a></li><li class="pl-4"><a href="#proc-vs-lambda" class="block leading-snug text-neutral-600 hover:text-neutral-900">proc vs lambda</a></li><li class="pl-4"><a href="#dsl" class="block leading-snug text-neutral-600 hover:text-neutral-900">DSL</a></li><li class><a href="#ch4-class-definition" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">4. </span>Ch4 Class definition</a></li><li class="pl-4"><a href="#current-class" class="block leading-snug text-neutral-600 hover:text-neutral-900">current class</a></li><li class="pl-4"><a href="#動態定義-class" class="block leading-snug text-neutral-600 hover:text-neutral-900">動態定義 class</a></li><li class="pl-4"><a href="#singleton-method" class="block leading-snug text-neutral-600 hover:text-neutral-900">Singleton method</a></li><li class="pl-4"><a href="#class-macro" class="block leading-snug text-neutral-600 hover:text-neutral-900">Class macro</a></li><li class="pl-4"><a href="#把-singleton-class-加到-ancestors-chain" class="block leading-snug text-neutral-600 hover:text-neutral-900">把 singleton class 加到 ancestors chain</a></li><li class="pl-4"><a href="#instance_eval-1" class="block leading-snug text-neutral-600 hover:text-neutral-900">instance_eval</a></li><li class="pl-4"><a href="#singleton-method-應用" class="block leading-snug text-neutral-600 hover:text-neutral-900">singleton method 應用</a></li><li class="pl-4"><a href="#define-class-in-module" class="block leading-snug text-neutral-600 hover:text-neutral-900">define class in module</a></li><li class="pl-4"><a href="#around-alias" class="block leading-snug text-neutral-600 hover:text-neutral-900">Around alias</a></li><li class="pl-4"><a href="#prepend" class="block leading-snug text-neutral-600 hover:text-neutral-900">prepend</a></li><li class><a href="#ch5-code-that-writes-code" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">5. </span>ch5 Code That Writes code</a></li><li class="pl-4"><a href="#eval" class="block leading-snug text-neutral-600 hover:text-neutral-900">eval</a></li><li class="pl-4"><a href="#hook-methods" class="block leading-snug text-neutral-600 hover:text-neutral-900">Hook methods</a></li><li class="pl-4"><a href="#實作" class="block leading-snug text-neutral-600 hover:text-neutral-900">實作</a></li><li class><a href="#ch6-rails-source-code" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">6. </span>Ch6 Rails source code</a></li><li class="pl-4"><a href="#concern-module" class="block leading-snug text-neutral-600 hover:text-neutral-900">Concern module</a></li><li class="pl-4"><a href="#alias_method_chain" class="block leading-snug text-neutral-600 hover:text-neutral-900">alias_method_chain</a></li><li class="pl-4"><a href="#evolution-of-attribute-methods" class="block leading-snug text-neutral-600 hover:text-neutral-900">Evolution of Attribute Methods</a></li></ul></nav></aside></div></main><footer class="border-t border-neutral-200 mt-20"><div class="mx-auto max-w-3xl px-6 py-8 text-sm text-neutral-500">© 2026 Anthony Chao</div></footer></body></html>

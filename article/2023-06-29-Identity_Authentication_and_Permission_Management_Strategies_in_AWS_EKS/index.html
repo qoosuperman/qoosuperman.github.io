@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v6.2.1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>AWS EKS 中的身份驗證與權限管理策略 | Anthony Chao</title><meta name="description" content="Identity Authentication and Permission Management Strategies in AWS EKS"><link rel="canonical" href="https://qoosuperman.github.io/article/2023-06-29-Identity_Authentication_and_Permission_Management_Strategies_in_AWS_EKS/"><meta property="og:title" content="AWS EKS 中的身份驗證與權限管理策略 | Anthony Chao"><meta property="og:description" content="Identity Authentication and Permission Management Strategies in AWS EKS"><meta property="og:url" content="https://qoosuperman.github.io/article/2023-06-29-Identity_Authentication_and_Permission_Management_Strategies_in_AWS_EKS/"><meta property="og:image" content="https://images.unsplash.com/photo-1687894986595-da703eb96375?ixlib=rb-4.0.3&#38;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&#38;auto=format&#38;fit=crop&#38;w=1770&#38;q=80"><link rel="alternate" type="application/rss+xml" title="Anthony Chao" href="/rss.xml"><link rel="stylesheet" href="/_astro/BaseLayout.Cl5ith9C.css"></head> <body class="bg-white text-neutral-900 antialiased"> <header class="border-b border-neutral-200"> <div class="mx-auto max-w-3xl px-6 py-6 flex items-center justify-between"> <a href="/" class="font-semibold text-lg">Anthony Chao</a> <nav class="flex gap-6 text-sm text-neutral-600"> <a href="/" class="hover:text-neutral-900">Home</a> <a href="/about" class="hover:text-neutral-900">About</a> <a href="/tags" class="hover:text-neutral-900">Tags</a> <a href="/archive" class="hover:text-neutral-900">Archive</a> <a href="/rss.xml" class="hover:text-neutral-900">RSS</a> </nav> </div> </header> <main class="mx-auto max-w-7xl px-6 py-10">   <div class="lg:grid lg:grid-cols-[1fr_minmax(0,45rem)_1fr] lg:gap-8"> <div class="hidden lg:block"></div> <article class="mx-auto min-w-0 max-w-3xl lg:max-w-none"> <img src="https://images.unsplash.com/photo-1687894986595-da703eb96375?ixlib=rb-4.0.3&#38;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&#38;auto=format&#38;fit=crop&#38;w=1770&#38;q=80" alt="" class="w-full h-64 object-cover rounded-lg mb-8" loading="eager"> <header class="mb-8"> <h1 class="text-3xl font-bold leading-tight">AWS EKS 中的身份驗證與權限管理策略</h1>  <div class="mt-3 text-sm text-neutral-500 flex flex-wrap gap-x-4 gap-y-1"> <time datetime="2023-06-29T22:26:24.000Z">2023-06-29</time>  <span class="flex flex-wrap gap-2"> <a href="/tags/Devops/" class="hover:text-neutral-900">#Devops</a><a href="/tags/AWS/" class="hover:text-neutral-900">#AWS</a><a href="/tags/K8S/" class="hover:text-neutral-900">#K8S</a> </span> </div> </header> <div class="prose prose-neutral max-w-none">  <h2 id="outline">Outline</h2>
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.5.1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>AWS EKS 中的身份驗證與權限管理策略 | Anthony Chao</title><meta name="description" content="Identity Authentication and Permission Management Strategies in AWS EKS"><link rel="canonical" href="https://qoosuperman.github.io/article/2023-06-29-Identity_Authentication_and_Permission_Management_Strategies_in_AWS_EKS/"><meta property="og:title" content="AWS EKS 中的身份驗證與權限管理策略 | Anthony Chao"><meta property="og:description" content="Identity Authentication and Permission Management Strategies in AWS EKS"><meta property="og:url" content="https://qoosuperman.github.io/article/2023-06-29-Identity_Authentication_and_Permission_Management_Strategies_in_AWS_EKS/"><meta property="og:image" content="https://images.unsplash.com/photo-1687894986595-da703eb96375?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=1770&amp;q=80"><link rel="alternate" type="application/rss+xml" title="Anthony Chao" href="/rss.xml"><link rel="stylesheet" href="/_astro/BaseLayout.BQQtg-_1.css"></head><body class="bg-white text-neutral-900 antialiased"><header class="border-b border-neutral-200"><div class="mx-auto max-w-3xl px-6 py-6 flex items-center justify-between"><a href="/" class="font-semibold text-lg">Anthony Chao</a><nav class="flex gap-6 text-sm text-neutral-600"><a href="/" class="hover:text-neutral-900">Home</a><a href="/about" class="hover:text-neutral-900">About</a><a href="/tags" class="hover:text-neutral-900">Tags</a><a href="/archive" class="hover:text-neutral-900">Archive</a><a href="/rss.xml" class="hover:text-neutral-900">RSS</a></nav></div></header><main class="mx-auto max-w-7xl px-6 py-10"><div class="lg:grid lg:grid-cols-[1fr_minmax(0,45rem)_1fr] lg:gap-8"><div class="hidden lg:block"></div><article class="mx-auto min-w-0 max-w-3xl lg:max-w-none"><img src="https://images.unsplash.com/photo-1687894986595-da703eb96375?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=1770&amp;q=80" alt="" class="w-full h-64 object-cover rounded-lg mb-8" loading="eager"><header class="mb-8"><h1 class="text-3xl font-bold leading-tight">AWS EKS 中的身份驗證與權限管理策略</h1><div class="mt-3 text-sm text-neutral-500 flex flex-wrap gap-x-4 gap-y-1"><time datetime="2023-06-29T22:26:24.000Z">2023-06-29</time><span class="flex flex-wrap gap-2"><a href="/tags/Devops/" class="hover:text-neutral-900">#Devops</a><a href="/tags/AWS/" class="hover:text-neutral-900">#AWS</a><a href="/tags/K8S/" class="hover:text-neutral-900">#K8S</a></span></div></header><div class="prose prose-neutral max-w-none"><h2 id="outline">Outline</h2>
 <ul>
 <li><a href="#introduction">Introduction</a></li>
 <li><a href="#why">Why</a></li>
@@ -71,8 +71,7 @@
 <span class="line"><span>resource "aws_iam_role" "test_oidc" {</span></span>
 <span class="line"><span>  assume_role_policy = data.aws_iam_policy_document.test_oidc_assume_role_policy.json</span></span>
 <span class="line"><span>  name               = "test-oidc"</span></span>
-<span class="line"><span>}</span></span>
-<span class="line"><span></span></span></code></pre>
+<span class="line"><span>}</span></span></code></pre>
 <ol start="3">
 <li>在建立 service account 時，確保在 annotation 中寫上相應的 IAM Role arn</li>
 </ol>
@@ -113,14 +112,14 @@
 <p>3+4.AWS IAM Authenticator server 對該 token 進行處理和初步驗證，然後將傳給 AWS STS，會得到 GetCallerIdentityResponse</p>
 <p>5.AWS IAM Authenticator server 使用 <code>aws-auth</code> configmap 中的規則，將 GetCallerIdentityResponse 中的內容映射到相應的 Kubernetes 身份（group / username）</p>
 <p>6.一旦知道 Kubernetes 的相應身份，Kubernetes cluster 就可以使用原有的 RBAC 機制來處理該請求，並將 response 返回給我們。</p>
-<p><img src="https://7903508.fs1.hubspotusercontent-na1.net/hub/7903508/hubfs/newblog1.png?width=624&#x26;name=newblog1.png" alt=""></p>
+<p><img src="https://7903508.fs1.hubspotusercontent-na1.net/hub/7903508/hubfs/newblog1.png?width=624&amp;name=newblog1.png" alt=""></p>
 <h3 id="實作細節-1">實作細節</h3>
 <p>我使用 terraform 中的 <a href="https://registry.terraform.io/providers/gavinbunney/kubectl/latest/docs">kubectl provider</a> 來實作</p>
 <ol>
 <li>首先建立要使用的 Kubernetes ClusterRole 和 ClusterRoleBinding。我將 deployer 這個 role 綁定到 deployers 這個 group。需要特別注意的是，deployers group的資源不需要額外建立，Kubernetes 會自動處理</li>
 </ol>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>resource "kubectl_manifest" "test_role" {</span></span>
-<span class="line"><span>  yaml_body = &#x3C;&#x3C;-EOF</span></span>
+<span class="line"><span>  yaml_body = &lt;&lt;-EOF</span></span>
 <span class="line"><span>apiVersion: rbac.authorization.k8s.io/v1</span></span>
 <span class="line"><span>kind: ClusterRole</span></span>
 <span class="line"><span>metadata:</span></span>
@@ -142,7 +141,7 @@
 <span class="line"><span>}</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>resource "kubectl_manifest" "test_role_binding" {</span></span>
-<span class="line"><span>  yaml_body = &#x3C;&#x3C;-EOF</span></span>
+<span class="line"><span>  yaml_body = &lt;&lt;-EOF</span></span>
 <span class="line"><span>apiVersion: rbac.authorization.k8s.io/v1</span></span>
 <span class="line"><span>kind: ClusterRoleBinding</span></span>
 <span class="line"><span>metadata:</span></span>
@@ -187,7 +186,7 @@
 <li>修改 <code>aws-auth</code> configmap 的 mapping 規則</li>
 </ol>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>resource "kubectl_manifest" "aws-auth" {</span></span>
-<span class="line"><span>  yaml_body = &#x3C;&#x3C;-EOF</span></span>
+<span class="line"><span>  yaml_body = &lt;&lt;-EOF</span></span>
 <span class="line"><span>apiVersion: v1</span></span>
 <span class="line"><span>kind: ConfigMap</span></span>
 <span class="line"><span>metadata:</span></span>
@@ -206,7 +205,7 @@
 </ol>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># ~/.aws/config</span></span>
 <span class="line"><span>[profile eks-admin]</span></span>
-<span class="line"><span>role_arn = arn:aws:iam::&#x3C;account id>:role/&#x3C;role name></span></span>
+<span class="line"><span>role_arn = arn:aws:iam::&lt;account id&gt;:role/&lt;role name&gt;</span></span>
 <span class="line"><span>source_profile = anthony</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span># ~/.aws/credentials</span></span>
@@ -215,7 +214,7 @@
 <ol start="6">
 <li>最後，透過 aws 指令完成 kube config 設定</li>
 </ol>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>aws eks update-kubeconfig  --name &#x3C;cluster name> --region &#x3C;region> --profile eks-admin</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>aws eks update-kubeconfig  --name &lt;cluster name&gt; --region &lt;region&gt; --profile eks-admin</span></span></code></pre>
 <p>這樣，就可以使用 IAM Role 來扮演使用 Kubernetes 的 deployer role 來管理 cluster 並進行相關操作了</p>
 <h2 id="踩雷過程">踩雷過程</h2>
 <h3 id="irsa">IRSA</h3>
@@ -250,8 +249,5 @@
 <p><a href="https://antonputra.com/terraform/how-to-create-eks-cluster-using-terraform/#create-iam-oidc-provider-eks-using-terraform">How to Create EKS Cluster Using Terraform?</a></p>
 <p><a href="https://antonputra.com/terraform/how-to-create-eks-cluster-using-terraform/#create-public-load-balancer-on-eks">How to create EKS Cluster using Terraform MODULES?</a></p>
 <p><a href="https://docs.aws.amazon.com/eks/latest/userguide/add-user-role.html">AWS document on aws-auth configmap setting</a></p>
-<p><a href="https://blog.lightspin.io/exploiting-eks-authentication-vulnerability-in-aws-iam-authenticator">Exploiting Authentication in AWS IAM Authenticator for Kubernetes</a></p>  </div> </article> <aside class="hidden lg:block"> <nav class="sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto" aria-label="Contents"> <h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-400">
-Contents
-</h2> <ul class="mt-4 space-y-2 text-sm"> <li class> <a href="#outline" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">1. </span> Outline </a> </li><li class> <a href="#introduction" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">2. </span> Introduction </a> </li><li class> <a href="#why" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">3. </span> Why </a> </li><li class> <a href="#iam-roles-for-service-accountsirsa" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">4. </span> IAM roles for service accounts(IRSA) </a> </li><li class="pl-4"> <a href="#實作細節" class="block leading-snug text-neutral-600 hover:text-neutral-900">  實作細節 </a> </li><li class> <a href="#aws-iam-authenticator" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">5. </span> AWS IAM Authenticator </a> </li><li class="pl-4"> <a href="#實作細節-1" class="block leading-snug text-neutral-600 hover:text-neutral-900">  實作細節 </a> </li><li class> <a href="#踩雷過程" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">6. </span> 踩雷過程 </a> </li><li class="pl-4"> <a href="#irsa" class="block leading-snug text-neutral-600 hover:text-neutral-900">  IRSA </a> </li><li class="pl-4"> <a href="#aws-iam-authenticator-1" class="block leading-snug text-neutral-600 hover:text-neutral-900">  aws-iam-authenticator </a> </li><li class> <a href="#references" class="block leading-snug text-neutral-600 hover:text-neutral-900"> <span class="text-neutral-400">7. </span> References </a> </li> </ul> </nav> </aside> </div>  </main> <footer class="border-t border-neutral-200 mt-20"> <div class="mx-auto max-w-3xl px-6 py-8 text-sm text-neutral-500">
-© 2026 Anthony Chao
-</div> </footer> </body></html>
+<p><a href="https://blog.lightspin.io/exploiting-eks-authentication-vulnerability-in-aws-iam-authenticator">Exploiting Authentication in AWS IAM Authenticator for Kubernetes</a></p>
+</div></article><aside class="hidden lg:block"><nav class="sticky top-10 max-h-[calc(100vh-5rem)] overflow-y-auto" aria-label="Contents"><h2 class="text-sm font-semibold uppercase tracking-widest text-neutral-400">Contents</h2><ul class="mt-4 space-y-2 text-sm"><li class><a href="#outline" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">1. </span>Outline</a></li><li class><a href="#introduction" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">2. </span>Introduction</a></li><li class><a href="#why" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">3. </span>Why</a></li><li class><a href="#iam-roles-for-service-accountsirsa" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">4. </span>IAM roles for service accounts(IRSA)</a></li><li class="pl-4"><a href="#實作細節" class="block leading-snug text-neutral-600 hover:text-neutral-900">實作細節</a></li><li class><a href="#aws-iam-authenticator" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">5. </span>AWS IAM Authenticator</a></li><li class="pl-4"><a href="#實作細節-1" class="block leading-snug text-neutral-600 hover:text-neutral-900">實作細節</a></li><li class><a href="#踩雷過程" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">6. </span>踩雷過程</a></li><li class="pl-4"><a href="#irsa" class="block leading-snug text-neutral-600 hover:text-neutral-900">IRSA</a></li><li class="pl-4"><a href="#aws-iam-authenticator-1" class="block leading-snug text-neutral-600 hover:text-neutral-900">aws-iam-authenticator</a></li><li class><a href="#references" class="block leading-snug text-neutral-600 hover:text-neutral-900"><span class="text-neutral-400">7. </span>References</a></li></ul></nav></aside></div></main><footer class="border-t border-neutral-200 mt-20"><div class="mx-auto max-w-3xl px-6 py-8 text-sm text-neutral-500">© 2026 Anthony Chao</div></footer></body></html>
