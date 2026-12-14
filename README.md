@@ -6,7 +6,7 @@ Anthony Chao 的部落格，用 [Astro](https://astro.build/) 建置，部署在
 
 ## 開發
 
-需要 Node.js 22.12 以上。
+需要 Node.js 22.23.4 以上。
 
 ```bash
 cd astro
