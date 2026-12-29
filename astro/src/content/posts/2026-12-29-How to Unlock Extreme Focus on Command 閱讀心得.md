@@ -2,6 +2,8 @@
 title: "How to Unlock Extreme Focus on Command 閱讀心得"
 date: 2026-12-29 21:00:00
 subtitle: "Dan Koe 文章筆記"
+header-img: "/img/extreme-focus-cover.png"
+og_image: "https://qoosuperman.github.io/img/extreme-focus-cover.png"
 description: 讀 Dan Koe〈How to Unlock Extreme Focus on Command〉的重點整理與心得：分配注意力、把想要的生活變成專案、用實際成果檢視進展
 tags:
   - Life
